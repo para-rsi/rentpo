@@ -32,7 +32,7 @@
 
 | Highlight | Measured Evidence |
 |---|---|
-| **1. Single 4B Beats/Matches 9B & Chases 26.4B MoE** | One frozen `Dory-4B-RentPO` checkpoint beats **`Qwen3.5-9B` by `+8.7 pp`** on `ST-ID (4k)` (**`64.0%`** vs `55.3%`) and surges to **`84.2%`** at `b=8k` (**`+25.3 pp` OVER `2.25×` larger `Qwen3.5-9B` `58.9%`!**, `+40.2 pp` vs `Qwen3.5-4B`, `+61.6 pp` vs `Qwen3-4B`, chasing **`6.6×` larger `Inkling-2-Mini 26.4B MoE` `89.8%`**), matches 9B on `ST-OOD` (`49.55%`) & `BFCL-MT` (`46.13%`), wins **`+6.5 pp`** on Lockbox `BFCL-Mem` (`47.1%`), hits **`65.92%`** on `τ²-bench` (**`+6.7 pp` vs 4B**, **`78.51%` on `retail` beating 9B `75.66%` by `+2.85 pp`**, `0/15,310` control leaks), achieves **`2.5×` 9B strict pass** on 2026 `AutomationBench`, and gains **`+2.6 pp` on `IFEval`** with zero `MATH-500` regression (`85.2%`). |
+| **1. Single 4B Beats/Matches 9B & Chases 26.4B MoE** | One frozen `Dory-4B-RentPO` checkpoint beats **`Qwen3.5-9B` by `+8.7 pp`** on `ST-ID (4k)` (**`64.0%`** vs `55.3%`) and surges to **`84.2%`** at `b=8k` (**`+25.3 pp` OVER `2.25×` larger `Qwen3.5-9B` `58.9%`!**, `+40.2 pp` vs `Qwen3.5-4B`, `+61.6 pp` vs `Qwen3-4B`, chasing **`6.6×` larger `Inkling-2-Mini 26.4B MoE` `89.8%`**), matches 9B on `ST-OOD` (`49.55%`) & `BFCL-MT` (`46.13%`), wins **`+6.5 pp`** on Lockbox `BFCL-Mem` (`47.1%`), hits **`65.92%`** on `τ²-bench` (**`+8.1 pp` vs unified-T=0.6 4B `57.82%`**, **`+15.8 pp` on `pass^4`**, **`78.51%` on `retail` beating 9B `75.66%` by `+2.85 pp`**, `-10.3%` thoughts/turn & `0/15,310` control leaks), achieves **`2.5×` 9B strict pass** on 2026 `AutomationBench`, and gains **`+2.6 pp` on `IFEval`** with zero `MATH-500` regression (`85.2%`). |
 | **2. Horizon-Weighted Rent $\neq$ Uniform Length Penalty (`+6.0 pp`)** | On matched `ST-ID (450, 4k)`, flat uniform length penalty (**ThinkPrune-style**) stalls at **`58.0%`** (**`+0.0 pp`** over base!) because it starves late-turn verification where remaining horizon $T-t = 0$. Pricing true horizon-weighted KV rent $L_t(T-t)$ surges to **`64.0%`** (`+6.0 pp`, **`+53%`** relative gain on hardest `k=64` `17.3%` vs. `11.3%`, lowest thoughts `3,566` & fewest cap hits `273`). |
 | **3. Verified Across 6 Open Models (`2.6B → 26.4B MoE`) & 5 Architectures** | The exact same Segment-Composition & KV-Rent laws hold across **Hybrid-SWA Looped (`Dory-4B`)**, **Looped MoE (`Inkling-2-Mini 26.4B`, 6,000 paired episodes)**, **Full-Attn Looped (`Ouro-2.6B`, `4.00×` KV isolation)**, **Hybrid-GDN Dense (`Qwen3.5-4B/9B`)**, and **Pure Full-Attn Dense (`Qwen3-4B`)**. |
 | **4. Real Single-H100 Gains + Dense RLVR Collapse Cure** | On exclusive H100 `64k` multi-turn serving (`APC=ON`), `Dory-4B-RentPO` cuts **`KV GiB·s` `-5.7%`**, **`P95 TTFT` `-14.0%`**, and **`5-gram` repetition `-45.2%`** with **zero `dory_turn` plugin overhead**. On dense backbones (`Qwen3.5-4B`), adding **clamped Schulman $k_3$ KL ($\beta=0.04$)** + **31% zero-tool clarification turns** cures catastrophic OOD tool collapse (`zt_canary: 0% → 100%`, `spurious calls: 100% → 0%`, `Dev-85 +7.65 pp`, `-9.9%` thoughts). |
@@ -74,10 +74,10 @@ RentPO is not a single-checkpoint hack—the underlying **KV Rent / Loop Toll** 
 
 | Model | Size | `ST-ID` (4k) | `ST-ID` (8k) | `ST-OOD` (2,000) | `BFCL-MT` (800) | `BFCL-Mem` (465) | `τ²-bench` (1,112) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `Qwen3.5-9B` (Dense Anchor) | 9B | 55.3% | 58.9% | 49.55% | **46.38%** | **59.57%** | **73.20%** *(T=0.6)* |
-| `Qwen3.5-4B` (Hybrid-GDN) | 4B | 41.6% | 44.0% | 44.65% | 45.62% | 43.23% | 59.26% *(T=0)* |
+| `Qwen3.5-9B` (Dense Anchor) | 9B | 55.3% | 58.9% | 49.55% | **46.38%** | **59.57%** | **73.20%** |
+| `Qwen3.5-4B` (Hybrid-GDN) | 4B | 41.6% | 44.0% | 44.65% | 45.62% | 43.23% | 57.82% |
 | `Native Dory r=2` (Base Looped) | 4B | 58.0% | 80.9% | **49.75%** | 42.62% | 40.65% | **66.73%** |
-| **`Dory-4B-RentPO` (Ours, `r=2`)** | **4B** | **64.0%** | **84.2%** *(`-6.7%` tok)* | **49.55%** *(`-7.2%` tok)* | **46.13%** | **47.10%** *(Lockbox)* | **65.92%** *(`retail 78.5%`, `p=.65`)* |
+| **`Dory-4B-RentPO` (Ours, `r=2`)** | **4B** | **64.0%** | **84.2%** *(`-6.7%` tok)* | **49.55%** *(`-7.2%` tok)* | **46.13%** | **47.10%** *(Lockbox)* | **65.92%** *(`-10.3%` th, `retail 78.5%`)* |
 
 > **General-capability non-regression (paired vs. Native `r=2`)**: `Dory-4B-RentPO` gains **`+2.59 pp` on `IFEval`** (`84.29%` vs. `81.70%`) and holds **`MATH-500` at `85.20%`** (`-0.20 pp`) at fewer thinking tokens. Static fixed-budget truncation (`Dory + s1`, `b=512`) collapses to `8.2%` on `ST-ID` and `37.0%` on `BFCL-MT`.
 
