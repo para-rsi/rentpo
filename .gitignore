@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+.DS_Store
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+*.jsonl
+!receipts/*.json
+!figures/*.json
+!figures/*.csv

@@ -1,0 +1,116 @@
+{
+  "schema_version": "rentpo-ledger-v1",
+  "paper": "Tokens Pay Rent, Loops Pay a Toll: Budget-Conditioned Compute Allocation for Long-Horizon Agents",
+  "organization": "https://github.com/para-rsi",
+  "updated_at_cst": "2026-12-21 13:22 CST",
+  "lockbox_compliance": {
+    "freeze_manifest_sha256": "f73398cda400b046f1040cdba69c0a36607edf394281bb13f1a2616af0f7b99b",
+    "locked181_eval_count": 1,
+    "mem345_eval_count": 1,
+    "status": "ACCEPTED"
+  },
+  "checkpoints": {
+    "Dory-4B-RentPO (T1@100, Hybrid-SWA Looped)": {
+      "hf_repo_planned": "para-rsi/Dory-4B-RentPO",
+      "backbone": "Dory-1.0-4B (Hybrid-SWA Looped, last-loop KV cache)",
+      "weights_sha256_prefix": "07142f9e",
+      "dev85_pct": 56.08,
+      "status": "FROZEN_MAIN"
+    },
+    "Qwen3.5-4B-RentPO (B2-v2 Step 30, Hybrid-GDN Dense)": {
+      "hf_repo_planned": "para-rsi/Qwen3.5-4B-RentPO",
+      "backbone": "Qwen3.5-4B (Hybrid-GDN Dense, f_full=0.25)",
+      "receipt_sha256": "288b2a448a99546b19b66907a2b4f13e2dcebb132b4c754b252ad3d0648564ca",
+      "dev85_pct": 52.35,
+      "zt_canary_pct": 100.0,
+      "spurious_tool_call_pct": 0.0,
+      "status": "SEALED"
+    },
+    "A2@80 (Uniform Length Penalty Control, Dory-4B)": {
+      "weights_sha256": "718cf1fc4b5739a4487fe08a6e9f9123e175b79ba3a9e66c225417181a1428e8",
+      "status": "SEALED_ABLATION"
+    },
+    "T2@90 (Stage-1 RentPO Seed 2, Dory-4B)": {
+      "weights_sha256": "a1f7676f8a6925a46b84f8ac8b3f0b7e392e0a244819756824c39b72e154c5e1",
+      "status": "SEALED_SEED2"
+    },
+    "Qwen3-4B-RentPO (Pure Full-Attention Dense, f_full=1.00)": {
+      "hf_repo_planned": "para-rsi/Qwen3-4B-RentPO",
+      "backbone": "Qwen3-4B (Pure Full-Attention Dense, f_full=1.00)",
+      "status": "TRAINING_IN_PROGRESS"
+    }
+  },
+  "sealed_results": {
+    "st_id_450_b4096": {
+      "Inkling-2-Mini (26.4B MoE, r=5)": {"correct": 404, "n": 450, "acc_pct": 89.78, "r3_acc_pct": 88.89, "r1_acc_pct": 36.00, "note": "26.4B looped MoE upper anchor"},
+      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 288, "n": 450, "acc_pct": 64.00, "cap_hits": 273, "mean_th": 3566.2, "receipt_sha": "fixed541-r2"},
+      "A5@100 (Discard P2c r=2)": {"correct": 283, "n": 450, "acc_pct": 62.89, "cap_hits": 297, "mean_th": 3605.0, "receipt_sha": "6a797f86"},
+      "A1@80 (No Rent rho=0 r=2)": {"correct": 271, "n": 450, "acc_pct": 60.22, "cap_hits": 297, "mean_th": 3628.8, "receipt_sha": "1e2354d2"},
+      "A2@80 (Uniform Penalty r=2)": {"correct": 261, "n": 450, "acc_pct": 58.00, "cap_hits": 294, "mean_th": 3647.5, "receipt_sha": "5e8d2071"},
+      "Native Dory r=2": {"correct": 261, "n": 450, "acc_pct": 58.00, "receipt_sha": "native-r2"},
+      "Qwen3.5-9B (9B Dense)": {"correct": 249, "n": 450, "acc_pct": 55.33, "receipt_sha": "qwen9b-stid"},
+      "Qwen3.5-4B (4B Hybrid-GDN)": {"correct": 187, "n": 450, "acc_pct": 41.56, "mean_th": 1760.0, "receipt_sha": "7aa4fd41"},
+      "B2-v2 Step 30 (Qwen3.5-4B+RentPO)": {"correct": 186, "n": 450, "acc_pct": 41.33, "mean_th": 1719.3, "receipt_sha": "55999bb9"},
+      "Qwen3-4B (4B Full-Attn)": {"correct": 92, "n": 450, "acc_pct": 20.44, "receipt_sha": "4cca039d"}
+    },
+    "st_id_450_b8192": {
+      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 379, "n": 450, "acc_pct": 84.22, "mean_th": 5347.8, "receipt_sha": "7240915b"},
+      "Qwen3.5-4B (4B Hybrid-GDN)": {"correct": 198, "n": 450, "acc_pct": 44.00, "mean_th": 2304.2, "receipt_sha": "787385de"},
+      "B2-v2 Step 30 (Qwen3.5-4B+RentPO)": {"correct": 190, "n": 450, "acc_pct": 42.22, "mean_th": 2190.8, "receipt_sha": "e233543c"},
+      "Qwen3-4B (4B Full-Attn)": {"correct": 102, "n": 450, "acc_pct": 22.67, "mean_th": 2570.5, "receipt_sha": "3142fff2"}
+    },
+    "st_ood_2000_b4096": {
+      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 991, "n": 2000, "acc_pct": 49.55, "mean_th_ep": 5038.0, "cap_ep": 861, "receipt_sha": "f9fd43d5"},
+      "Native Dory r=2": {"correct": 995, "n": 2000, "acc_pct": 49.75, "mean_th_ep": 5429.7, "cap_ep": 914, "receipt_sha": "312a4ea2"},
+      "Qwen3.5-9B (9B Dense)": {"correct": 991, "n": 2000, "acc_pct": 49.55, "mean_th_ep": 5238.0, "cap_ep": 812, "receipt_sha": "37d9f5c0"},
+      "Qwen3.5-4B (4B Dense)": {"correct": 893, "n": 2000, "acc_pct": 44.65, "mean_th_ep": 2236.3, "cap_ep": 235, "receipt_sha": "3fd336c2"}
+    },
+    "bfcl_mt_800": {
+      "Qwen3.5-9B (9B Dense)": {"correct": 371, "n": 800, "acc_pct": 46.38},
+      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 369, "n": 800, "acc_pct": 46.13, "receipt_sha": "6e577e86"},
+      "Qwen3.5-4B (4B Dense)": {"correct": 365, "n": 800, "acc_pct": 45.62},
+      "Native Dory r=2": {"correct": 341, "n": 800, "acc_pct": 42.62},
+      "Native Dory r=4": {"correct": 326, "n": 800, "acc_pct": 40.75},
+      "s1 Budget Forcing (r=2, b=512)": {"correct": 296, "n": 800, "acc_pct": 37.00, "receipt_sha": "809a5a61"},
+      "Dev-Opt Static (r=1, b=512)": {"correct": 223, "n": 800, "acc_pct": 27.88, "receipt_sha": "a4ade8da"}
+    },
+    "bfcl_mem_465_lockbox": {
+      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 219, "n": 465, "acc_pct": 47.10, "mem345_acc_pct": 45.80, "accepted_sha": "d5df4bf8"},
+      "Qwen3.5-4B (4B Dense)": {"correct": 201, "n": 465, "acc_pct": 43.23},
+      "Native Dory r=2": {"correct": 189, "n": 465, "acc_pct": 40.65},
+      "Native Dory r=1": {"correct": 181, "n": 465, "acc_pct": 38.92}
+    },
+    "tau2_1112": {
+      "Native Dory r=4": {"correct": 745, "n": 1112, "acc_pct": 67.00, "pass4_pct": 41.73, "receipt_sha": "f85925e1"},
+      "Native Dory r=2": {"correct": 742, "n": 1112, "acc_pct": 66.73, "pass4_pct": 43.88, "receipt_sha": "05755592"},
+      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 724, "n": 1112, "acc_pct": 65.11, "pass4_pct": 39.21, "receipt_sha": "d9101c24"},
+      "Qwen3.5-4B (T=0 ref)": {"correct": 659, "n": 1112, "acc_pct": 59.26},
+      "Native Dory r=1": {"correct": 638, "n": 1112, "acc_pct": 57.37, "pass4_pct": 32.37, "receipt_sha": "04047500"}
+    },
+    "general_non_regression_paired": {
+      "IFEval_prompt_strict (n=541)": {"T1@100_r2_pct": 84.29, "Native_r2_pct": 81.70, "delta_pp": 2.59, "receipt_sha": "3159cb33"},
+      "MATH500 (n=500)": {"T1@100_r2_pct": 85.20, "Native_r2_pct": 85.40, "delta_pp": -0.20, "receipt_sha": "3159cb33"}
+    },
+    "h100_preserve_slo_v4_layer2": {
+      "receipt_sha256": "c7b568b51f1b07ef",
+      "kv_gib_s_reduction_pct": -5.7,
+      "p95_ttft_reduction_pct": -14.0,
+      "repeat_5gram_reduction_pct": -45.2,
+      "sustained_6k_archive_concurrency_1000ms": 32
+    },
+    "automation_bench_2026": {
+      "public120_T1_r2": {"strict_pass_pct": 4.17, "partial_credit_pct": 22.62, "kv_rent": 540763.6, "receipt_sha": "07304b30"},
+      "public120_Qwen35_9B": {"strict_pass_pct": 1.67, "partial_credit_pct": 27.11, "kv_rent": 687133.6, "receipt_sha": "5f696d7d"},
+      "public120_Qwen35_4B": {"strict_pass_pct": 0.00, "partial_credit_pct": 15.61, "kv_rent": 562926.7, "receipt_sha": "9abdc815"},
+      "simple200_T1_r2": {"strict_pass_pct": 83.50, "kv_rent": 27922.8, "receipt_sha": "1f84c900"},
+      "simple200_Native_r1_r2_r4": {"r1_pct": 78.50, "r2_pct": 89.00, "r4_pct": 86.50}
+    },
+    "cross_scale_laws_2_6b_to_26_4b": {
+      "rent_accounting_9000_episodes": {"oos_r2": 0.9991, "sse_reduction_pct": 99.48, "rmse_tokens_before": 9244.7, "rmse_tokens_after": 667.4},
+      "statetrack_40000_zero_refit_k64": {"spearman_rho": 0.8915, "inkling_26b_fsm_nll": 0.3126, "inkling_26b_baseline_nll": 0.5218, "dory_4b_fsm_nll": 0.5080, "receipt_sha": "39ad0e78"},
+      "inkling_26b_moe_dynamic_router_6000": {"fixed_r1_pct": 35.02, "fixed_r3_pct": 57.62, "fixed_r5_pct": 58.47, "routed_acc_pct": 58.58, "routed_avg_r": 2.85, "compute_savings_vs_r5_pct": 35.83, "delta_acc_vs_r3_pp": 0.97, "delta_acc_vs_r3_ci95": [0.53, 1.42], "delta_util_vs_r3_ci95": [0.0090, 0.0178], "receipt_sha": "2692e52d"},
+      "dory_4b_dynamic_router_6000": {"fixed_r1_pct": 39.53, "fixed_r2_pct": 46.43, "routed_acc_pct": 46.48, "routed_avg_r": 1.725, "compute_savings_vs_r4_pct": 47.40, "delta_util_vs_r2_ci95": [0.0015, 0.0146], "receipt_sha": "2692e52d"},
+      "ouro_2_6b_last_loop_kv_isolation": {"r4_kv_reduction_factor": 4.0, "tim_parity": 0.000916}
+    }
+  }
+}

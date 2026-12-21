@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rentpo"
+version = "0.1.0"
+description = "Tokens Pay Rent, Loops Pay a Toll: Budget-Conditioned Test-Time Compute Allocation for Long-Horizon Agents (RentPO & StateTrack)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "Para-RSI Research" }]
+keywords = [
+    "reinforcement-learning",
+    "looped-transformers",
+    "test-time-compute",
+    "kv-cache",
+    "long-horizon-agents",
+    "rlvr",
+    "vllm",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+plots = ["matplotlib>=3.8", "scipy>=1.11"]
+serving = ["torch>=2.3", "vllm>=0.6"]
+
+[project.entry-points."vllm.general_plugins"]
+dory_turn = "rentpo.serving.dory_turn.register:register"
+
+[tool.setuptools.packages.find]
+include = ["rentpo*", "statetrack*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
