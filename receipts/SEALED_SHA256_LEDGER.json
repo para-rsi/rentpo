@@ -2,7 +2,7 @@
   "schema_version": "rentpo-ledger-v1",
   "paper": "Tokens Pay Rent, Loops Pay a Toll: Budget-Conditioned Compute Allocation for Long-Horizon Agents",
   "organization": "https://github.com/para-rsi",
-  "updated_at_cst": "2026-12-21 15:31 CST",
+  "updated_at_cst": "2026-12-21 19:46 CST",
   "lockbox_compliance": {
     "freeze_manifest_sha256": "f73398cda400b046f1040cdba69c0a36607edf394281bb13f1a2616af0f7b99b",
     "locked181_eval_count": 1,
@@ -94,9 +94,12 @@
       "Native Dory r=1": {"correct": 181, "n": 465, "acc_pct": 38.92}
     },
     "tau2_1112": {
+      "Qwen3.5-9B (9B Dense, unified T=0.6)": {"correct": 814, "n": 1112, "acc_pct": 73.20, "airline_pct": 57.00, "retail_pct": 75.66, "telecom_pct": 77.85, "pass4_pct": 46.76, "receipt_sha": "7ac73050"},
       "Native Dory r=4": {"correct": 745, "n": 1112, "acc_pct": 67.00, "pass4_pct": 41.73, "receipt_sha": "f85925e1"},
       "Native Dory r=2": {"correct": 742, "n": 1112, "acc_pct": 66.73, "pass4_pct": 43.88, "receipt_sha": "05755592"},
-      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 724, "n": 1112, "acc_pct": 65.11, "pass4_pct": 39.21, "receipt_sha": "d9101c24"},
+      "Dory-4B-RentPO (T1@100 r=2, clean masked parity)": {"correct": 733, "n": 1112, "acc_pct": 65.92, "airline_pct": 53.50, "retail_pct": 78.51, "telecom_pct": 58.77, "pass4_pct": 41.37, "ctrl_leaks": 0, "unique_seeds": 15310, "paired_vs_native_p": 0.651, "receipt_sha": "8efacfec"},
+      "Dory-4B-RentPO (T1@100 r=2, initial unmasked 9.33% leak)": {"correct": 724, "n": 1112, "acc_pct": 65.11, "pass4_pct": 39.21, "receipt_sha": "d9101c24"},
+      "A1@80 (No-Rent Ablation rho=0, matched unmasked)": {"correct": 697, "n": 1112, "acc_pct": 62.68, "airline_pct": 51.00, "retail_pct": 74.12, "telecom_pct": 56.36, "pass4_pct": 40.65, "receipt_sha": "6108ea90", "note": "RentPO beats rentless A1@80 by +2.43pp overall and +4.17pp on telecom under identical unmasked protocol"},
       "Qwen3.5-4B (T=0 ref)": {"correct": 659, "n": 1112, "acc_pct": 59.26},
       "Native Dory r=1": {"correct": 638, "n": 1112, "acc_pct": 57.37, "pass4_pct": 32.37, "receipt_sha": "04047500"}
     },
