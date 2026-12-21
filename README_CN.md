@@ -19,6 +19,10 @@
 > 长程多轮智能体在推理时支付两种截然不同的物理货币：**写入上下文的思考 token 要按剩余轮数 $H_t = T - t$ 持续交「KV 租金」**；而 `last-loop` 缓存下**多跑一次共享层循环只需付一次性「计算过路费」**，不占额外持久 KV 槽位。
 > **RentPO** 将这两类物理成本直接写进多轮 RLVR 目标——让**单一冻结的 4B 模型**直接**硬刚并压制 9B 稠密模型**、**逼近 6.6 倍大的 26.4B MoE**、**比均匀长度惩罚（ThinkPrune 类方法）高出 `+6.0 pp`**，并在真实单卡 H100 多轮服务中实现 **`P95 TTFT -14.0%`、`KV GiB·s -5.7%`、`5-gram` 复读 `-45.2%`** 且插件零并发开销。
 
+![RentPO 端到端系统架构与双货币物理规律](figures/assets/rentpo-architecture.png)
+
+[矢量 SVG 源文件](figures/visuals/rentpo-architecture.svg) · [HTML 预览](figures/visuals/rentpo-architecture.html)
+
 ---
 
 ## 🔥 四大核心亮点

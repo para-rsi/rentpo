@@ -20,6 +20,12 @@
 > In multi-turn agents, **written thinking tokens pay *KV context rent*** across every remaining turn $H_t = T - t$, whereas **extra recurrent loop passes pay a transient *per-loop compute toll*** without adding persistent KV slots.
 > **RentPO** prices both physical currencies directly into multi-turn RLVR—enabling a **single frozen 4B model** to **beat or match 9B dense models**, **chase a 6.6× larger 26.4B MoE**, **outperform uniform length penalties (ThinkPrune-style) by +6.0 pp**, and **cut real H100 P95 TTFT by 14.0% and repetition by 45%** with zero serving plugin overhead.
 
+<p align="center">
+  <img src="figures/assets/rentpo-architecture.png" alt="RentPO Architecture: Dual-Currency Physical Laws, RLVR Post-Training, and Zero-Overhead vLLM Serving" width="100%">
+  <br>
+  <em><b>System Overview.</b> Dual test-time currencies (KV context rent vs. per-loop compute toll), RentPO multi-turn RLVR with cross-architecture stabilizers, zero-overhead <code>dory_turn</code> vLLM serving, and verified highlights across 2.6B → 26.4B MoE. (<a href="figures/visuals/rentpo-architecture.svg">Vector SVG</a> · <a href="figures/visuals/rentpo-architecture.html">HTML Viewer</a>)</em>
+</p>
+
 ---
 
 ## 🔥 Why RentPO? (Four Headline Findings)

@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 780" width="1680" height="780">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+      .title { font-size: 27px; font-weight: 800; fill: #0F172A; letter-spacing: -0.4px; }
+      .subtitle { font-size: 14.5px; font-weight: 500; fill: #475569; }
+      .col-hdr { font-size: 15.5px; font-weight: 800; fill: #FFFFFF; letter-spacing: 0.2px; }
+      .card-title { font-size: 14px; font-weight: 700; fill: #0F172A; }
+      .body { font-size: 12.5px; font-weight: 500; fill: #334155; }
+      .small { font-size: 11.2px; font-weight: 500; fill: #64748B; }
+      .small-bold { font-size: 11.5px; font-weight: 700; fill: #334155; }
+      .formula { font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .badge-txt { font-size: 11px; font-weight: 700; }
+      .kpi-num { font-size: 25px; font-weight: 800; letter-spacing: -0.5px; }
+      .kpi-sub { font-size: 12px; font-weight: 700; fill: #1E293B; }
+    </style>
+
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+
+    <linearGradient id="hdrBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1B4965"/>
+      <stop offset="100%" stop-color="#27658A"/>
+    </linearGradient>
+    <linearGradient id="hdrOrange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B84B14"/>
+      <stop offset="100%" stop-color="#D96B27"/>
+    </linearGradient>
+    <linearGradient id="hdrTeal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14634A"/>
+      <stop offset="100%" stop-color="#1F8262"/>
+    </linearGradient>
+    <linearGradient id="rentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E07A3F" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#F6B88F" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1B4965"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1F7A5A"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Clean White Canvas -->
+  <rect x="0" y="0" width="1680" height="780" fill="#FFFFFF"/>
+
+  <!-- Top Header Banner -->
+  <rect x="24" y="16" width="1632" height="68" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.4"/>
+  <rect x="24" y="16" width="8" height="68" rx="4" fill="#1B4965"/>
+  <text x="48" y="47" class="sans title">RentPO: Tokens Pay Rent, Loops Pay a Toll</text>
+  <text x="48" y="70" class="sans subtitle">Dual-Currency Test-Time Compute Allocation Across Looped &amp; Dense Long-Horizon Agents (2.6B → 26.4B MoE)</text>
+
+  <!-- Top-Right Legend Pills -->
+  <rect x="1152" y="33" width="152" height="32" rx="16" fill="#FDF3EC" stroke="#E07A3F" stroke-width="1.2"/>
+  <circle cx="1170" cy="49" r="5" fill="#C85A17"/>
+  <text x="1182" y="53" class="sans badge-txt" fill="#9A3412">KV Context Rent</text>
+
+  <rect x="1316" y="33" width="152" height="32" rx="16" fill="#EDF4F8" stroke="#2A6F97" stroke-width="1.2"/>
+  <circle cx="1334" cy="49" r="5" fill="#1B4965"/>
+  <text x="1346" y="53" class="sans badge-txt" fill="#1B4965">Loop Compute Toll</text>
+
+  <rect x="1480" y="33" width="158" height="32" rx="16" fill="#ECF7F2" stroke="#1F7A5A" stroke-width="1.2"/>
+  <circle cx="1498" cy="49" r="5" fill="#1F7A5A"/>
+  <text x="1510" y="53" class="sans badge-txt" fill="#14532D">SHA-256 Verified</text>
+
+  <!-- ========================================================================= -->
+  <!-- COLUMN 1: PHYSICAL DUALITY (x=24..534, w=510)                              -->
+  <!-- ========================================================================= -->
+  <rect x="24" y="100" width="510" height="644" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+  <path d="M 24 114 Q 24 100 38 100 L 520 100 Q 534 100 534 114 L 534 140 L 24 140 Z" fill="url(#hdrOrange)"/>
+  <text x="42" y="126" class="sans col-hdr">1. Physical Duality: Two Test-Time Currencies</text>
+
+  <!-- Sub-card 1A: Tokens Pay Rent -->
+  <rect x="40" y="154" width="478" height="258" rx="10" fill="#FFFFFF" stroke="#F1C6A8" stroke-width="1.4"/>
+  <text x="56" y="178" class="sans card-title" fill="#9A3412">A. Tokens Pay Rent — Persistent KV Over Horizon H = T − t</text>
+  <text x="56" y="196" class="sans small">Under preserve retention, thoughts emitted at turn t occupy KV for all remaining turns.</text>
+
+  <!-- Timeline Axis Header -->
+  <text x="122" y="218" class="mono small-bold" fill="#64748B">Turn 1</text>
+  <text x="218" y="218" class="mono small-bold" fill="#64748B">Turn 2</text>
+  <text x="314" y="218" class="mono small-bold" fill="#64748B">Turn 3</text>
+  <text x="410" y="218" class="mono small-bold" fill="#64748B">Turn T</text>
+  <!-- Vertical grid lines -->
+  <line x1="114" y1="224" x2="114" y2="342" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="210" y1="224" x2="210" y2="342" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="306" y1="224" x2="306" y2="342" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="402" y1="224" x2="402" y2="342" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="496" y1="224" x2="496" y2="342" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Staircase KV Rent Bars -->
+  <!-- Row 1: Turn 1 (H = T-1) -->
+  <text x="54" y="246" class="mono small-bold" fill="#9A3412">L₁</text>
+  <rect x="82" y="230" width="32" height="22" rx="4" fill="#C85A17"/>
+  <text x="90" y="245" class="mono" font-size="10" font-weight="700" fill="#FFFFFF">th</text>
+  <rect x="114" y="230" width="382" height="22" rx="4" fill="url(#rentBar)" stroke="#C85A17" stroke-width="1"/>
+  <text x="195" y="245" class="sans badge-txt" fill="#7C2D12">Early thought pays KV rent × (T − 1) turns</text>
+
+  <!-- Row 2: Turn 2 (H = T-2) -->
+  <text x="54" y="276" class="mono small-bold" fill="#9A3412">L₂</text>
+  <rect x="178" y="260" width="32" height="22" rx="4" fill="#C85A17"/>
+  <text x="186" y="275" class="mono" font-size="10" font-weight="700" fill="#FFFFFF">th</text>
+  <rect x="210" y="260" width="286" height="22" rx="4" fill="url(#rentBar)" stroke="#C85A17" stroke-width="1"/>
+  <text x="275" y="275" class="sans badge-txt" fill="#7C2D12">KV rent × (T − 2) turns</text>
+
+  <!-- Row 3: Turn 3 (H = 1) -->
+  <text x="54" y="306" class="mono small-bold" fill="#9A3412">L₃</text>
+  <rect x="274" y="290" width="32" height="22" rx="4" fill="#C85A17"/>
+  <text x="282" y="305" class="mono" font-size="10" font-weight="700" fill="#FFFFFF">th</text>
+  <rect x="306" y="290" width="190" height="22" rx="4" fill="url(#rentBar)" stroke="#C85A17" stroke-width="1"/>
+  <text x="352" y="305" class="sans badge-txt" fill="#7C2D12">KV rent × 1 turn</text>
+
+  <!-- Row 4: Turn T (H = 0) -->
+  <text x="54" y="336" class="mono small-bold" fill="#1F7A5A">L_T</text>
+  <rect x="370" y="320" width="32" height="22" rx="4" fill="#1F7A5A"/>
+  <text x="378" y="335" class="mono" font-size="10" font-weight="700" fill="#FFFFFF">th</text>
+  <rect x="406" y="320" width="90" height="22" rx="4" fill="#ECF7F2" stroke="#1F7A5A" stroke-width="1"/>
+  <text x="415" y="335" class="sans badge-txt" fill="#14532D">H=0 (free!)</text>
+
+  <!-- Formula Pill inside 1A -->
+  <rect x="56" y="354" width="446" height="44" rx="8" fill="#FDF3EC" stroke="#E07A3F" stroke-width="1.1"/>
+  <text x="70" y="374" class="mono formula" fill="#7C2D12">A_think = Σ L_t · (T − t)  ·  f_full · KV_bytes</text>
+  <text x="70" y="391" class="sans small" fill="#9A3412">9,000 matched episodes: OOS R² = 0.9991 (−99.48% SSE vs. flat accounting)</text>
+
+  <!-- Sub-card 1B: Loops Pay a Toll -->
+  <rect x="40" y="426" width="478" height="232" rx="10" fill="#FFFFFF" stroke="#B6D3E4" stroke-width="1.4"/>
+  <text x="56" y="450" class="sans card-title" fill="#1B4965">B. Loops Pay a Toll — Transient Depth Under last-loop KV</text>
+  <text x="56" y="468" class="sans small">Recurrent passes add FLOPs/BW without adding persistent KV slots (κ ≡ 1).</text>
+
+  <!-- Left diagram: Recurrent Block -->
+  <rect x="58" y="486" width="188" height="106" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <rect x="78" y="514" width="112" height="46" rx="7" fill="#1B4965"/>
+  <text x="94" y="534" class="sans badge-txt" fill="#FFFFFF">Shared Core</text>
+  <text x="93" y="550" class="mono" font-size="10.5" fill="#BFDBFE">r ∈ {1, 2, 4}</text>
+  <!-- Loop arrow around Shared Core -->
+  <path d="M 190 526 C 228 526, 228 494, 134 494 C 102 494, 102 503, 102 511" fill="none" stroke="#2A6F97" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+  <text x="217" y="508" class="mono" font-size="11" font-weight="700" fill="#1B4965">×r</text>
+  <rect x="64" y="566" width="176" height="20" rx="4" fill="#ECF7F2" stroke="#1F7A5A" stroke-width="0.9"/>
+  <text x="152" y="580" text-anchor="middle" class="mono" font-size="9.8" font-weight="700" fill="#14532D">last-loop: 0 extra KV slots</text>
+
+  <!-- Right mini plot: Diminishing Returns Knee on tau2 -->
+  <rect x="260" y="486" width="242" height="106" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="272" y="503" class="sans small-bold" fill="#1B4965">τ²-bench (1,112) Diminishing Knee</text>
+  <!-- Axes -->
+  <line x1="286" y1="572" x2="486" y2="572" stroke="#94A3B8" stroke-width="1.1"/>
+  <line x1="286" y1="514" x2="286" y2="572" stroke="#94A3B8" stroke-width="1.1"/>
+  <!-- Curve: r=1 (57.4% -> y=560), r=2 (66.7% -> y=526), r=4 (67.0% -> y=524) -->
+  <polyline points="312,560 390,526 468,524" fill="none" stroke="#1B4965" stroke-width="2.8"/>
+  <circle cx="312" cy="560" r="4.5" fill="#64748B"/>
+  <circle cx="390" cy="526" r="6" fill="#1B4965" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="468" cy="524" r="4.5" fill="#C85A17"/>
+  <!-- Labels -->
+  <text x="298" y="586" class="mono" font-size="10" fill="#475569">r=1</text>
+  <text x="374" y="586" class="mono" font-size="10.5" font-weight="700" fill="#1B4965">r=2 ★</text>
+  <text x="456" y="586" class="mono" font-size="10" fill="#9A3412">r=4</text>
+  <text x="304" y="534" class="sans" font-size="10.2" font-weight="700" fill="#1F7A5A">+9.4 pp</text>
+  <text x="414" y="518" class="sans" font-size="10.2" font-weight="700" fill="#C85A17">+0.3 pp</text>
+  <text x="380" y="553" class="sans" font-size="9.5" fill="#475569">66.7% (best pass⁴)</text>
+
+  <!-- Task-Type Boundary Line -->
+  <rect x="56" y="604" width="446" height="42" rx="8" fill="#EDF4F8" stroke="#2A6F97" stroke-width="1.1"/>
+  <text x="70" y="622" class="sans small-bold" fill="#1B4965">Segment-Composition Law (40,000 StateTrack, ρ = 0.892):</text>
+  <text x="70" y="638" class="sans small" fill="#334155">Depth multiplies state-tracking/FSM capacity; zero gain on factual recall.</text>
+
+  <!-- Bottom Write-or-Loop Boundary Pill -->
+  <rect x="40" y="672" width="478" height="56" rx="10" fill="#0F172A"/>
+  <text x="58" y="695" class="sans badge-txt" fill="#FDBA74">WRITE-OR-LOOP BOUNDARY  H* = (m · Δc_loop − c_write) / (f_full · c_rent)</text>
+  <text x="58" y="715" class="sans small" fill="#E2E8F0">Keep short-term state in Loops (toll)  ·  Write reusable state to Context (rent)</text>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <line x1="534" y1="418" x2="560" y2="418" stroke="#1B4965" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+  <!-- ========================================================================= -->
+  <!-- COLUMN 2: RENTPO ENGINE & SERVING LOOP (x=564..1222, w=658)                -->
+  <!-- ========================================================================= -->
+  <rect x="564" y="100" width="658" height="644" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+  <path d="M 564 114 Q 564 100 578 100 L 1208 100 Q 1222 100 1222 114 L 1222 140 L 564 140 Z" fill="url(#hdrBlue)"/>
+  <text x="582" y="126" class="sans col-hdr">2. RentPO Post-Training &amp; Zero-Overhead vLLM Serving Loop</text>
+
+  <!-- Upper Box: Multi-Turn RentPO RLVR Trainer -->
+  <rect x="580" y="154" width="626" height="354" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="596" y="178" class="sans card-title" fill="#1B4965">A. Multi-Turn RentPO RLVR Post-Training</text>
+
+  <!-- Step 1: Rollout -->
+  <rect x="596" y="192" width="186" height="72" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="610" y="214" class="sans small-bold" fill="#0F172A">1. Group Rollout</text>
+  <text x="610" y="232" class="sans small">K multi-turn episodes</text>
+  <text x="610" y="249" class="mono" font-size="10.5" fill="#475569">preserve / tool / zt</text>
+
+  <line x1="782" y1="228" x2="808" y2="228" stroke="#1B4965" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Step 2: Dual-Currency Billing -->
+  <rect x="812" y="192" width="378" height="72" rx="8" fill="#EDF4F8" stroke="#1B4965" stroke-width="1.6"/>
+  <text x="826" y="213" class="sans small-bold" fill="#1B4965">2. Dual-Currency Trajectory Utility</text>
+  <text x="826" y="233" class="mono formula" fill="#0F172A">U_i = R_task − ρ·L_t(T−t) − λ·c_d(r_t)</text>
+  <rect x="826" y="240" width="350" height="19" rx="4" fill="#FDF3EC" stroke="#E07A3F" stroke-width="0.9"/>
+  <text x="836" y="253" class="sans" font-size="10.5" font-weight="700" fill="#9A3412">Causally beats flat length penalty (ThinkPrune): +6.0 pp ST-ID</text>
+
+  <!-- Split fork Step 2 -> Step 3A & Step 3B -->
+  <path d="M 960 264 L 960 276 L 739 276 L 739 289" fill="none" stroke="#1B4965" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <path d="M 960 276 L 1043 276 L 1043 289" fill="none" stroke="#1F7A5A" stroke-width="2" marker-end="url(#arrowTeal)"/>
+
+  <!-- Step 3A: Credit Assignment -->
+  <rect x="596" y="292" width="286" height="122" rx="8" fill="#F8FAFC" stroke="#2A6F97" stroke-width="1.3"/>
+  <text x="610" y="314" class="sans small-bold" fill="#1B4965">3. Variance-Safe Credit Assignment</text>
+  <text x="610" y="335" class="mono" font-size="11" font-weight="700" fill="#0F172A">• Zero-Padded LOO Advantage</text>
+  <text x="620" y="352" class="sans small">A_i = U_i − mean_{j≠i}(U_j); 0 on all-fail</text>
+  <text x="610" y="374" class="mono" font-size="11" font-weight="700" fill="#0F172A">• group_token_mean Norm</text>
+  <text x="620" y="391" class="sans small">Eliminates long-trajectory length bias</text>
+
+  <!-- Step 3B: Cross-Arch Stabilizers -->
+  <rect x="896" y="292" width="294" height="122" rx="8" fill="#ECF7F2" stroke="#1F7A5A" stroke-width="1.5"/>
+  <text x="910" y="314" class="sans small-bold" fill="#14532D">4. Cross-Architecture Stabilizers</text>
+  <text x="910" y="335" class="mono" font-size="11" font-weight="700" fill="#0F172A">• Clamped Schulman k3 KL</text>
+  <text x="920" y="352" class="sans small">β_KL = 0.04 anchor (ref_kl ≤ 0.0066)</text>
+  <text x="910" y="374" class="mono" font-size="11" font-weight="700" fill="#0F172A">• 31% Zero-Tool Clarifications</text>
+  <text x="920" y="391" class="sans small" fill="#14532D">Cures dense collapse: zt 0% → 100%</text>
+
+  <!-- Bottom Arch Compatibility Strip inside Trainer -->
+  <text x="596" y="438" class="sans small-bold" fill="#475569">Verified Across Three Trained Backbone Families:</text>
+  <rect x="596" y="448" width="188" height="44" rx="7" fill="#1B4965"/>
+  <text x="690" y="467" text-anchor="middle" class="sans badge-txt" fill="#FFFFFF">Hybrid-SWA Looped</text>
+  <text x="690" y="483" text-anchor="middle" class="mono" font-size="10.5" fill="#BFDBFE">Dory-4B (f_full=0.25)</text>
+
+  <rect x="796" y="448" width="194" height="44" rx="7" fill="#2A6F97"/>
+  <text x="893" y="467" text-anchor="middle" class="sans badge-txt" fill="#FFFFFF">Hybrid-GDN Dense</text>
+  <text x="893" y="483" text-anchor="middle" class="mono" font-size="10.5" fill="#DBEAFE">Qwen3.5-4B (f_full=0.25)</text>
+
+  <rect x="1002" y="448" width="188" height="44" rx="7" fill="#3B82A6"/>
+  <text x="1096" y="467" text-anchor="middle" class="sans badge-txt" fill="#FFFFFF">Pure Full-Attn Dense</text>
+  <text x="1096" y="483" text-anchor="middle" class="mono" font-size="10.5" fill="#E0F2FE">Qwen3-4B (f_full=1.00)</text>
+
+  <!-- Connector Trainer -> Serving -->
+  <line x1="893" y1="504" x2="893" y2="546" stroke="#1F7A5A" stroke-width="2.2" stroke-dasharray="4,3" marker-end="url(#arrowTeal)"/>
+  <rect x="780" y="512" width="226" height="22" rx="11" fill="#ECF7F2" stroke="#1F7A5A" stroke-width="1.1"/>
+  <text x="893" y="527" text-anchor="middle" class="sans badge-txt" fill="#14532D">Single Frozen SHA-256 Policy</text>
+
+  <!-- Lower Box: Zero-Overhead vLLM Serving -->
+  <rect x="580" y="550" width="626" height="178" rx="10" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.5"/>
+  <text x="596" y="572" class="sans card-title" fill="#1B4965">B. Zero-Overhead vLLM Production Serving (dory_turn Plugin)</text>
+
+  <!-- 3 Horizontal Serving Modules -->
+  <rect x="596" y="588" width="182" height="122" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="610" y="610" class="sans small-bold" fill="#0F172A">Pre-Prefill Router</text>
+  <text x="610" y="630" class="sans small">2-param physical law</text>
+  <text x="610" y="647" class="mono" font-size="11" fill="#1B4965">r_t ∈ {1, 2, 4}</text>
+  <rect x="608" y="662" width="158" height="36" rx="5" fill="#EDF4F8"/>
+  <text x="616" y="677" class="sans" font-size="10.5" font-weight="700" fill="#1B4965">Fail-Closed Gate:</text>
+  <text x="616" y="692" class="sans" font-size="10.2" fill="#334155">falls back to fixed r=2</text>
+
+  <line x1="778" y1="649" x2="804" y2="649" stroke="#1B4965" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <rect x="808" y="588" width="184" height="122" rx="8" fill="#EDF4F8" stroke="#2A6F97" stroke-width="1.4"/>
+  <text x="822" y="610" class="sans small-bold" fill="#1B4965">dory_turn Plugin</text>
+  <text x="822" y="630" class="sans small">Non-invasive vLLM hook</text>
+  <text x="822" y="648" class="mono" font-size="10.8" fill="#0F172A">last-loop Paged KV</text>
+  <text x="822" y="666" class="mono" font-size="10.8" fill="#0F172A">Prefix Caching: ON</text>
+  <rect x="820" y="676" width="160" height="22" rx="4" fill="#1B4965"/>
+  <text x="900" y="691" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFFFFF">0% Plugin Overhead</text>
+
+  <line x1="992" y1="649" x2="1018" y2="649" stroke="#1F7A5A" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+
+  <rect x="1022" y="588" width="168" height="122" rx="8" fill="#ECF7F2" stroke="#1F7A5A" stroke-width="1.4"/>
+  <text x="1036" y="610" class="sans small-bold" fill="#14532D">Single H100 SLO</text>
+  <text x="1036" y="632" class="sans small" fill="#14532D">• KV GiB·s: −5.7%</text>
+  <text x="1036" y="651" class="sans small" fill="#14532D">• P95 TTFT: −14.0%</text>
+  <text x="1036" y="670" class="sans small" fill="#14532D">• 5g Repeat: −45.2%</text>
+  <text x="1036" y="690" class="mono" font-size="10.5" font-weight="700" fill="#14532D">C=32 @ 1s SLO (0 pre.)</text>
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <line x1="1222" y1="418" x2="1248" y2="418" stroke="#1F7A5A" stroke-width="3" marker-end="url(#arrowTeal)"/>
+
+  <!-- ========================================================================= -->
+  <!-- COLUMN 3: VERIFIED IMPACT CARDS (x=1252..1656, w=404)                      -->
+  <!-- ========================================================================= -->
+  <rect x="1252" y="100" width="404" height="644" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+  <path d="M 1252 114 Q 1252 100 1266 100 L 1642 100 Q 1656 100 1656 114 L 1656 140 L 1252 140 Z" fill="url(#hdrTeal)"/>
+  <text x="1270" y="126" class="sans col-hdr">3. Verified Empirical Highlights</text>
+
+  <!-- KPI Card 1 -->
+  <rect x="1268" y="156" width="372" height="130" rx="10" fill="#FFFFFF" stroke="#2A6F97" stroke-width="1.5"/>
+  <rect x="1268" y="156" width="6" height="130" rx="3" fill="#1B4965"/>
+  <text x="1286" y="179" class="sans badge-txt" fill="#1B4965">4B BEATS / MATCHES 9B · CHASES 26.4B MoE</text>
+  <text x="1286" y="213" class="sans kpi-num" fill="#1B4965">84.2%</text>
+  <text x="1376" y="206" class="sans kpi-sub">ST-ID (8k, same 4B ckpt)</text>
+  <text x="1376" y="222" class="sans small">vs. 4B Dense 44.0% · 26.4B MoE 89.8%</text>
+  <line x1="1286" y1="234" x2="1624" y2="234" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1286" y="254" class="sans small" fill="#334155">• ST-ID 4k: <tspan font-weight="700" fill="#1B4965">+8.7 pp vs. 9B</tspan>  ·  ST-OOD &amp; BFCL-MT tie 9B</text>
+  <text x="1286" y="273" class="sans small" fill="#334155">• Lockbox Mem <tspan font-weight="700" fill="#1B4965">47.1% (+6.5pp)</tspan>  ·  AutomationBench <tspan font-weight="700" fill="#1B4965">2.5× 9B</tspan></text>
+
+  <!-- KPI Card 2 -->
+  <rect x="1268" y="302" width="372" height="130" rx="10" fill="#FFFFFF" stroke="#E07A3F" stroke-width="1.5"/>
+  <rect x="1268" y="302" width="6" height="130" rx="3" fill="#C85A17"/>
+  <text x="1286" y="325" class="sans badge-txt" fill="#9A3412">CAUSAL PROOF: HORIZON RENT ≠ FLAT PENALTY</text>
+  <text x="1286" y="359" class="sans kpi-num" fill="#C85A17">+6.0 pp</text>
+  <text x="1392" y="352" class="sans kpi-sub">64.0% vs. 58.0% (Uniform)</text>
+  <text x="1392" y="368" class="sans small">Flat ThinkPrune-style gives +0.0pp gain</text>
+  <line x1="1286" y1="380" x2="1624" y2="380" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1286" y="400" class="sans small" fill="#334155">• <tspan font-weight="700" fill="#9A3412">RentPO 64.0 &gt; Discard 62.9 &gt; NoRent 60.2 &gt; Flat 58.0</tspan></text>
+  <text x="1286" y="419" class="sans small" fill="#334155">• Hardest k=64 <tspan font-weight="700" fill="#9A3412">2× accuracy</tspan>  ·  11/11 horizons trimmed (−783k tok)</text>
+
+  <!-- KPI Card 3 -->
+  <rect x="1268" y="448" width="372" height="130" rx="10" fill="#FFFFFF" stroke="#1F7A5A" stroke-width="1.5"/>
+  <rect x="1268" y="448" width="6" height="130" rx="3" fill="#1F7A5A"/>
+  <text x="1286" y="471" class="sans badge-txt" fill="#14532D">REAL H100 EFFICIENCY &amp; ZERO REGRESSION</text>
+  <text x="1286" y="505" class="sans kpi-num" fill="#1F7A5A">−14.0%</text>
+  <text x="1392" y="498" class="sans kpi-sub">P95 TTFT  ·  −45% 5g Rep</text>
+  <text x="1392" y="514" class="sans small">KV GiB·s −5.7% · AB-Pub KV −21.3% vs 9B</text>
+  <line x1="1286" y1="526" x2="1624" y2="526" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1286" y="546" class="sans small" fill="#334155">• General capabilities: <tspan font-weight="700" fill="#14532D">IFEval +2.6 pp (84.3%)</tspan>, MATH-500 <tspan font-weight="700">85.2%</tspan></text>
+  <text x="1286" y="565" class="sans small" fill="#334155">• Once-Only Lockbox (<tspan class="mono">eval_count=1</tspan>): <tspan font-weight="700" fill="#14532D">+3.31 pp</tspan> on Locked-181</text>
+
+  <!-- KPI Card 4 -->
+  <rect x="1268" y="594" width="372" height="134" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4"/>
+  <rect x="1268" y="594" width="6" height="134" rx="3" fill="#334155"/>
+  <text x="1286" y="617" class="sans badge-txt" fill="#334155">CROSS-SCALE &amp; CROSS-ARCH GENERALIZATION</text>
+  <text x="1286" y="650" class="sans kpi-num" fill="#0F172A">5 Families</text>
+  <text x="1426" y="643" class="sans kpi-sub">6 Open Models (2.6B → 26.4B)</text>
+  <text x="1426" y="659" class="sans small">Looped · MoE · Hybrid-GDN · Full-Attn</text>
+  <line x1="1286" y1="670" x2="1624" y2="670" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1286" y="690" class="sans small" fill="#334155">• <tspan font-weight="700">Inkling 26.4B MoE</tspan>: 6k-pair router <tspan font-weight="700" fill="#1B4965">+0.97 pp CI&gt;0</tspan> (−36% FLOPs)</text>
+  <text x="1286" y="709" class="sans small" fill="#334155">• <tspan font-weight="700">Ouro 2.6B</tspan> (4.0× KV) · <tspan font-weight="700">Qwen3.5-4B</tspan> (+7.65pp Dev-85, zt 100%)</text>
+
+  <!-- Footer -->
+  <text x="24" y="766" class="sans small" fill="#64748B">Para-RSI Research  ·  github.com/para-rsi/rentpo  ·  Apache-2.0 Open Release</text>
+  <text x="1656" y="766" text-anchor="end" class="mono small" fill="#64748B">All metrics verified via SHA-256 receipts (eval_count == 1 Lockbox)</text>
+</svg>
