@@ -2,7 +2,7 @@
   "schema_version": "rentpo-ledger-v1",
   "paper": "Tokens Pay Rent, Loops Pay a Toll: Budget-Conditioned Compute Allocation for Long-Horizon Agents",
   "organization": "https://github.com/para-rsi",
-  "updated_at_cst": "2026-12-21 14:40 CST",
+  "updated_at_cst": "2026-12-21 15:31 CST",
   "lockbox_compliance": {
     "freeze_manifest_sha256": "f73398cda400b046f1040cdba69c0a36607edf394281bb13f1a2616af0f7b99b",
     "locked181_eval_count": 1,
@@ -60,7 +60,8 @@
       "Qwen3-4B (4B Full-Attn)": {"correct": 92, "n": 450, "acc_pct": 20.44, "receipt_sha": "4cca039d"}
     },
     "st_id_450_b8192": {
-      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 379, "n": 450, "acc_pct": 84.22, "mean_th": 5347.8, "receipt_sha": "7240915b"},
+      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 379, "n": 450, "acc_pct": 84.22, "mean_th": 5347.8, "cap_hits": 113, "receipt_sha": "7240915b"},
+      "Native Dory r=2": {"correct": 364, "n": 450, "acc_pct": 80.89, "mean_th": 5731.5, "cap_hits": 151, "receipt_sha": "92ab221d"},
       "Qwen3.5-9B (9B Hybrid-GDN Dense)": {"correct": 265, "n": 450, "acc_pct": 58.89, "mean_th": 2758.0, "receipt_sha": "3a594017"},
       "Qwen3.5-4B (4B Hybrid-GDN)": {"correct": 198, "n": 450, "acc_pct": 44.00, "mean_th": 2304.2, "receipt_sha": "787385de"},
       "B2-v2 Step 30 (Qwen3.5-4B+RentPO)": {"correct": 190, "n": 450, "acc_pct": 42.22, "mean_th": 2190.8, "receipt_sha": "e233543c"},

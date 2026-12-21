@@ -76,8 +76,8 @@ RentPO is not a single-checkpoint hack—the underlying **KV Rent / Loop Toll** 
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `Qwen3.5-9B` (Dense Anchor) | 9B | 55.3% | 58.9% | 49.55% | **46.38%** | **59.57%** | **72.57%** *(T=0; T=0.6 queued)* |
 | `Qwen3.5-4B` (Hybrid-GDN) | 4B | 41.6% | 44.0% | 44.65% | 45.62% | 43.23% | 59.26% *(T=0; T=0.6 queued)* |
-| `Native Dory r=2` (Base Looped) | 4B | 58.0% | *(queued, 18m)* | **49.75%** | 42.62% | 40.65% | **66.73%** |
-| **`Dory-4B-RentPO` (Ours, `r=2`)** | **4B** | **64.0%** | **84.2%** | **49.55%** *(`-7.2%` tok)* | **46.13%** | **47.10%** *(Lockbox)* | **65.11%** |
+| `Native Dory r=2` (Base Looped) | 4B | 58.0% | 80.9% | **49.75%** | 42.62% | 40.65% | **66.73%** |
+| **`Dory-4B-RentPO` (Ours, `r=2`)** | **4B** | **64.0%** | **84.2%** *(`-6.7%` tok)* | **49.55%** *(`-7.2%` tok)* | **46.13%** | **47.10%** *(Lockbox)* | **65.11%** |
 
 > **General-capability non-regression (paired vs. Native `r=2`)**: `Dory-4B-RentPO` gains **`+2.59 pp` on `IFEval`** (`84.29%` vs. `81.70%`) and holds **`MATH-500` at `85.20%`** (`-0.20 pp`) at fewer thinking tokens. Static fixed-budget truncation (`Dory + s1`, `b=512`) collapses to `8.2%` on `ST-ID` and `37.0%` on `BFCL-MT`.
 
