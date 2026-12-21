@@ -2,7 +2,7 @@
   "schema_version": "rentpo-ledger-v1",
   "paper": "Tokens Pay Rent, Loops Pay a Toll: Budget-Conditioned Compute Allocation for Long-Horizon Agents",
   "organization": "https://github.com/para-rsi",
-  "updated_at_cst": "2026-12-21 13:22 CST",
+  "updated_at_cst": "2026-12-21 14:40 CST",
   "lockbox_compliance": {
     "freeze_manifest_sha256": "f73398cda400b046f1040cdba69c0a36607edf394281bb13f1a2616af0f7b99b",
     "locked181_eval_count": 1,
@@ -37,13 +37,18 @@
     "Qwen3-4B-RentPO (Pure Full-Attention Dense, f_full=1.00)": {
       "hf_repo_planned": "para-rsi/Qwen3-4B-RentPO",
       "backbone": "Qwen3-4B (Pure Full-Attention Dense, f_full=1.00)",
-      "status": "TRAINING_IN_PROGRESS"
+      "receipt_sha256": "3417e9c9",
+      "dev85_pct": 27.65,
+      "zt_canary_pct": 100.0,
+      "spurious_tool_call_pct": 0.0,
+      "status": "SEALED"
     }
   },
   "sealed_results": {
     "st_id_450_b4096": {
       "Inkling-2-Mini (26.4B MoE, r=5)": {"correct": 404, "n": 450, "acc_pct": 89.78, "r3_acc_pct": 88.89, "r1_acc_pct": 36.00, "note": "26.4B looped MoE upper anchor"},
       "Dory-4B-RentPO (T1@100 r=2)": {"correct": 288, "n": 450, "acc_pct": 64.00, "k64_pct": 17.33, "cap_hits": 273, "mean_th": 3565.8, "receipt_sha": "fixed541-r2"},
+      "Dory-4B-RentPO Seed 2 (T2@90 r=2)": {"correct": 270, "n": 450, "acc_pct": 60.00, "k64_pct": 13.33, "cap_hits": 298, "mean_th": 3661.7, "receipt_sha": "4c901600"},
       "A5@100 (Discard P2c r=2)": {"correct": 283, "n": 450, "acc_pct": 62.89, "cap_hits": 297, "mean_th": 3605.0, "receipt_sha": "6a797f86"},
       "A1@80 (No Rent rho=0 r=2)": {"correct": 271, "n": 450, "acc_pct": 60.22, "cap_hits": 297, "mean_th": 3628.8, "receipt_sha": "1e2354d2"},
       "A2@80 (Uniform Penalty r=2)": {"correct": 261, "n": 450, "acc_pct": 58.00, "cap_hits": 294, "mean_th": 3647.5, "receipt_sha": "5e8d2071"},
@@ -51,12 +56,15 @@
       "Qwen3.5-9B (9B Dense)": {"correct": 249, "n": 450, "acc_pct": 55.33, "receipt_sha": "qwen9b-stid"},
       "Qwen3.5-4B (4B Hybrid-GDN)": {"correct": 187, "n": 450, "acc_pct": 41.56, "mean_th": 1760.0, "receipt_sha": "7aa4fd41"},
       "B2-v2 Step 30 (Qwen3.5-4B+RentPO)": {"correct": 186, "n": 450, "acc_pct": 41.33, "mean_th": 1719.3, "receipt_sha": "55999bb9"},
+      "Qwen3-4B+RentPO (Step 30, Full-Attn)": {"correct": 104, "n": 450, "acc_pct": 23.11, "mean_th": 2331.2, "cap_hits": 77},
       "Qwen3-4B (4B Full-Attn)": {"correct": 92, "n": 450, "acc_pct": 20.44, "receipt_sha": "4cca039d"}
     },
     "st_id_450_b8192": {
       "Dory-4B-RentPO (T1@100 r=2)": {"correct": 379, "n": 450, "acc_pct": 84.22, "mean_th": 5347.8, "receipt_sha": "7240915b"},
+      "Qwen3.5-9B (9B Hybrid-GDN Dense)": {"correct": 265, "n": 450, "acc_pct": 58.89, "mean_th": 2758.0, "receipt_sha": "3a594017"},
       "Qwen3.5-4B (4B Hybrid-GDN)": {"correct": 198, "n": 450, "acc_pct": 44.00, "mean_th": 2304.2, "receipt_sha": "787385de"},
       "B2-v2 Step 30 (Qwen3.5-4B+RentPO)": {"correct": 190, "n": 450, "acc_pct": 42.22, "mean_th": 2190.8, "receipt_sha": "e233543c"},
+      "Qwen3-4B+RentPO (Step 30, Full-Attn)": {"correct": 108, "n": 450, "acc_pct": 24.00, "mean_th": 2652.5, "cap_hits": 14},
       "Qwen3-4B (4B Full-Attn)": {"correct": 102, "n": 450, "acc_pct": 22.67, "mean_th": 2570.5, "receipt_sha": "3142fff2"}
     },
     "st_ood_2000_b4096": {
@@ -69,6 +77,8 @@
       "Qwen3.5-9B (9B Dense)": {"correct": 371, "n": 800, "acc_pct": 46.38},
       "Dory-4B-RentPO (T1@100 r=2)": {"correct": 369, "n": 800, "acc_pct": 46.13, "receipt_sha": "6e577e86"},
       "Qwen3.5-4B (4B Dense)": {"correct": 365, "n": 800, "acc_pct": 45.62},
+      "B2-v2 Step 30 (Qwen3.5-4B+RentPO)": {"correct": 364, "n": 800, "acc_pct": 45.50, "model_sha": "00fd68a4", "note": "+36.62pp complete OOD rescue from naive B2@100 (8.88%)"},
+      "B2@100 (Naive Dense RLVR, no KL/ZT)": {"correct": 71, "n": 800, "acc_pct": 8.88, "receipt_sha": "7a4be7f0"},
       "Native Dory r=2": {"correct": 341, "n": 800, "acc_pct": 42.62},
       "Native Dory r=4": {"correct": 326, "n": 800, "acc_pct": 40.75},
       "s1 Budget Forcing (r=2, b=512)": {"correct": 296, "n": 800, "acc_pct": 37.00, "receipt_sha": "809a5a61"},
