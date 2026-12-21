@@ -304,7 +304,7 @@
   <text x="1392" y="368" class="sans small">Flat ThinkPrune-style gives +0.0pp gain</text>
   <line x1="1286" y1="380" x2="1624" y2="380" stroke="#E2E8F0" stroke-width="1"/>
   <text x="1286" y="400" class="sans small" fill="#334155">• <tspan font-weight="700" fill="#9A3412">RentPO 64.0 &gt; Discard 62.9 &gt; NoRent 60.2 &gt; Flat 58.0</tspan></text>
-  <text x="1286" y="419" class="sans small" fill="#334155">• Hardest k=64 <tspan font-weight="700" fill="#9A3412">2× accuracy</tspan>  ·  11/11 horizons trimmed (−783k tok)</text>
+  <text x="1286" y="419" class="sans small" fill="#334155">• Hardest k=64 <tspan font-weight="700" fill="#9A3412">+53% rel. (17.3 vs 11.3%)</tspan> · 11/11 horizons cut</text>
 
   <!-- KPI Card 3 -->
   <rect x="1268" y="448" width="372" height="130" rx="10" fill="#FFFFFF" stroke="#1F7A5A" stroke-width="1.5"/>

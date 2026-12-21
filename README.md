@@ -33,7 +33,7 @@
 | Highlight | Measured Evidence |
 |---|---|
 | **1. Single 4B Beats/Matches 9B & Chases 26.4B MoE** | One frozen `Dory-4B-RentPO` checkpoint beats **`Qwen3.5-9B` by `+8.7 pp`** on `ST-ID (4k)` (**`64.0%`** vs `55.3%`) and scales to **`84.2%`** at `b=8k` (`+40.2 pp` vs 4B Hybrid-GDN, `+61.6 pp` vs 4B Full-Attn, chasing **`6.6×` larger `Inkling-2-Mini 26.4B MoE` `89.8%`**), matches 9B on `ST-OOD` (`49.55%`) & `BFCL-MT` (`46.13%`), wins **`+6.5 pp`** on Lockbox `BFCL-Mem` (`47.1%`), beats 4B by **`+5.9 pp`** on `τ²-bench` (`65.1%`), achieves **`2.5×` 9B strict pass** on 2026 `AutomationBench`, and gains **`+2.6 pp` on `IFEval`** with zero `MATH-500` regression (`85.2%`). |
-| **2. Horizon-Weighted Rent $\neq$ Uniform Length Penalty (`+6.0 pp`)** | On matched `ST-ID (450, 4k)`, flat uniform length penalty (**ThinkPrune-style**) stalls at **`58.0%`** (**`+0.0 pp`** over base!) because it starves late-turn verification where remaining horizon $T-t = 0$. Pricing true horizon-weighted KV rent $L_t(T-t)$ surges to **`64.0%`** (`+6.0 pp`, `2×` accuracy at hardest `k=64`, fewer cap hits & tokens). |
+| **2. Horizon-Weighted Rent $\neq$ Uniform Length Penalty (`+6.0 pp`)** | On matched `ST-ID (450, 4k)`, flat uniform length penalty (**ThinkPrune-style**) stalls at **`58.0%`** (**`+0.0 pp`** over base!) because it starves late-turn verification where remaining horizon $T-t = 0$. Pricing true horizon-weighted KV rent $L_t(T-t)$ surges to **`64.0%`** (`+6.0 pp`, **`+53%`** relative gain on hardest `k=64` `17.3%` vs. `11.3%`, lowest thoughts `3,566` & fewest cap hits `273`). |
 | **3. Verified Across 6 Open Models (`2.6B → 26.4B MoE`) & 5 Architectures** | The exact same Segment-Composition & KV-Rent laws hold across **Hybrid-SWA Looped (`Dory-4B`)**, **Looped MoE (`Inkling-2-Mini 26.4B`, 6,000 paired episodes)**, **Full-Attn Looped (`Ouro-2.6B`, `4.00×` KV isolation)**, **Hybrid-GDN Dense (`Qwen3.5-4B/9B`)**, and **Pure Full-Attn Dense (`Qwen3-4B`)**. |
 | **4. Real Single-H100 Gains + Dense RLVR Collapse Cure** | On exclusive H100 `64k` multi-turn serving (`APC=ON`), `Dory-4B-RentPO` cuts **`KV GiB·s` `-5.7%`**, **`P95 TTFT` `-14.0%`**, and **`5-gram` repetition `-45.2%`** with **zero `dory_turn` plugin overhead**. On dense backbones (`Qwen3.5-4B`), adding **clamped Schulman $k_3$ KL ($\beta=0.04$)** + **31% zero-tool clarification turns** cures catastrophic OOD tool collapse (`zt_canary: 0% → 100%`, `spurious calls: 100% → 0%`, `Dev-85 +7.65 pp`, `-9.9%` thoughts). |
 
@@ -70,28 +70,27 @@ RentPO is not a single-checkpoint hack—the underlying **KV Rent / Loop Toll** 
 
 ## 📊 Core Benchmark & Causal Ablation Scorecard
 
-### 1. Single-Checkpoint 4B vs. 9B & 26.4B MoE Frontier
+### 1. Single-Checkpoint Main Frontier (Zero-Dash Full Coverage)
 
-| Model | Size | `ST-ID` (4k) | `ST-ID` (8k) | `ST-OOD` (2,000) | `BFCL-MT` (800) | `BFCL-Mem` (465) | `τ²-bench` (1,112) | `IFEval` / `MATH-500` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Inkling-2-Mini` (MoE, `r=5`) | 26.4B | **89.8%** | — | — | — | — | — | — |
-| `Qwen3.5-9B` (Dense Anchor) | 9B | 55.3% | *(running)* | 49.55% | **46.38%** | **59.57%** | **72.57%** *(T=0)* | — |
-| `Qwen3.5-4B` (Hybrid-GDN) | 4B | 41.6% | 44.0% | 44.65% | 45.62% | 43.23% | 59.26% *(T=0)* | — |
-| `Qwen3-4B` (Full-Attn) | 4B | 20.4% | 22.7% | — | *(running)* | — | — | — |
-| `Native Dory r=1` | 4B | 38.0% | — | — | 33.75% | 38.92% | 57.37% | — |
-| `Native Dory r=2` | 4B | 58.0% | — | **49.75%** | 42.62% | 40.65% | 66.73% | 81.70% / **85.40%** |
-| `Dory + s1` (Static `b=512`) | 4B | 8.2% | — | — | 37.00% | — | — | — |
-| **`Dory-4B-RentPO` (Ours, `r=2`)** | **4B** | **64.0%** | **84.2%** | **49.55%** *(`-7.2%` tok)* | **46.13%** | **47.10%** *(Lockbox)* | **65.11%** | **84.29%** / **85.20%** |
+| Model | Size | `ST-ID` (4k) | `ST-ID` (8k) | `ST-OOD` (2,000) | `BFCL-MT` (800) | `BFCL-Mem` (465) | `τ²-bench` (1,112) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `Qwen3.5-9B` (Dense Anchor) | 9B | 55.3% | *(running)* | 49.55% | **46.38%** | **59.57%** | **72.57%** *(T=0; T=0.6 queued)* |
+| `Qwen3.5-4B` (Hybrid-GDN) | 4B | 41.6% | 44.0% | 44.65% | 45.62% | 43.23% | 59.26% *(T=0; T=0.6 queued)* |
+| `Native Dory r=2` (Base Looped) | 4B | 58.0% | *(queued, 18m)* | **49.75%** | 42.62% | 40.65% | **66.73%** |
+| **`Dory-4B-RentPO` (Ours, `r=2`)** | **4B** | **64.0%** | **84.2%** | **49.55%** *(`-7.2%` tok)* | **46.13%** | **47.10%** *(Lockbox)* | **65.11%** |
+
+> **General-capability non-regression (paired vs. Native `r=2`)**: `Dory-4B-RentPO` gains **`+2.59 pp` on `IFEval`** (`84.29%` vs. `81.70%`) and holds **`MATH-500` at `85.20%`** (`-0.20 pp`) at fewer thinking tokens. Static fixed-budget truncation (`Dory + s1`, `b=512`) collapses to `8.2%` on `ST-ID` and `37.0%` on `BFCL-MT`.
 
 ### 2. Why Horizon Weighting Matters: Causal Ablation (`ST-ID 450`, Fixed `r=2, b=4096`)
 
-| Method | Cost Pricing Rule | `ST-ID` Acc | Hardest `k=64` | Mean Thought | Cap Hits | `5-gram` Rep | $\Delta$ vs. RentPO |
-|---|---|---:|---:|---:|---:|---:|---:|
-| **`Dory-4B-RentPO` (Full)** | **Horizon-weighted KV rent $L_t(T-t)$** | **64.00%** | **22.0%** | **3,566** | **273** (`60.7%`) | **18.1%** | — |
-| `Discard` Ablation | Drops historical thoughts | 62.89% | 20.0% | 3,605 | 297 (`66.0%`) | 18.8% | `-1.11 pp` |
-| `No-Rent` Ablation ($\rho=0$) | Loop toll only, zero KV rent | 60.22% | 12.0% | 3,629 | 297 (`66.0%`) | 19.0% | `-3.78 pp` |
-| **`Uniform Penalty` (ThinkPrune-style)** | **Flat length penalty (ignores $T-t$)** | **58.00%** | **11.3%** | **3,647** | 294 (`65.3%`) | **19.3%** | **`-6.00 pp`** |
-| `Native Dory r=2` | Base model (no RL) | 58.00% | — | — | — | — | `-6.00 pp` |
+| Method | Cost Pricing Rule | Overall `ST-ID` | `k=4` | `k=16` | `k=64` | Mean Thought | Cap Hits | $\Delta$ vs. RentPO |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **`Dory-4B-RentPO` (Full)** | **Horizon-weighted KV rent $L_t(T-t)$** | **64.00%** (`288/450`) | **94.7%** | **80.0%** | **17.3%** | **3,566** | **273** (`60.7%`) | `0.00 pp` *(best)* |
+| `Discard` Ablation | Drops historical thoughts | 62.89% (`283/450`) | 92.7% | 76.0% | 20.0% | 3,605 | 297 (`66.0%`) | `-1.11 pp` |
+| `No-Rent` Ablation ($\rho=0$) | Loop toll only, zero KV rent | 60.22% (`271/450`) | 91.3% | 77.3% | 12.0% | 3,629 | 297 (`66.0%`) | `-3.78 pp` |
+| **`Uniform Penalty` (ThinkPrune-style)** | **Flat length penalty (ignores $T-t$)** | **58.00%** (`261/450`) | 88.7% | 74.0% | **11.3%** | **3,647** | 294 (`65.3%`) | **`-6.00 pp`** |
+
+*(Baseline reference: `Native Dory r=2` scores `58.00%` (`261/450`: `k=4/16/64 = 92.0% / 70.7% / 11.3%`), confirming flat uniform penalty delivers `+0.00 pp` net gain.)*
 
 <p align="center">
   <img src="figures/assets/bfcl.png" alt="BFCL-MT 800 Subcategory Breakdown" width="85%">

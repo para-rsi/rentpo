@@ -43,7 +43,7 @@
   "sealed_results": {
     "st_id_450_b4096": {
       "Inkling-2-Mini (26.4B MoE, r=5)": {"correct": 404, "n": 450, "acc_pct": 89.78, "r3_acc_pct": 88.89, "r1_acc_pct": 36.00, "note": "26.4B looped MoE upper anchor"},
-      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 288, "n": 450, "acc_pct": 64.00, "cap_hits": 273, "mean_th": 3566.2, "receipt_sha": "fixed541-r2"},
+      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 288, "n": 450, "acc_pct": 64.00, "k64_pct": 17.33, "cap_hits": 273, "mean_th": 3565.8, "receipt_sha": "fixed541-r2"},
       "A5@100 (Discard P2c r=2)": {"correct": 283, "n": 450, "acc_pct": 62.89, "cap_hits": 297, "mean_th": 3605.0, "receipt_sha": "6a797f86"},
       "A1@80 (No Rent rho=0 r=2)": {"correct": 271, "n": 450, "acc_pct": 60.22, "cap_hits": 297, "mean_th": 3628.8, "receipt_sha": "1e2354d2"},
       "A2@80 (Uniform Penalty r=2)": {"correct": 261, "n": 450, "acc_pct": 58.00, "cap_hits": 294, "mean_th": 3647.5, "receipt_sha": "5e8d2071"},
