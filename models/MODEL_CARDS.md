@@ -7,8 +7,8 @@ All RentPO checkpoints are trained purely on open-source backbones and verifiabl
 | Model | Backbone | Architecture | `f_full` | Recommended Serving | Headline Verified Results | SHA-256 Pin |
 |---|---|---|---:|---|---|---|
 | **`para-rsi/Dory-4B-RentPO`** *(Flagship)* | `Dory-1.0-4B` (4B) | Hybrid-SWA Looped (`last-loop` KV) | `0.25` | `r=2` via `dory_turn` vLLM plugin | `ST-ID 4k 64.0%` (`8k 84.2%`), `ST-OOD 49.6%` (`-7.2%` tok), `BFCL-MT 46.1%`, `BFCL-Mem 47.1%`, `τ² 65.1%`, `IFEval 84.3%`, `MATH-500 85.2%`, H100 `P95 TTFT -14.0%` | `07142f9e...` |
-| **`para-rsi/Qwen3.5-4B-RentPO`** *(Cross-Arch #2)* | `Qwen3.5-4B` (4B) | Hybrid-GDN Dense | `0.25` | Standard `vLLM` (`qwen3_xml`, `T=0.6`) | `Dev-85 52.35%` (`+7.65 pp`), `zt_canary 100.0%` (`0.0%` spurious), `th -9.9%`, `ST-ID 4k 41.3%` (`-2.3%` th) | `288b2a44...` |
-| **`para-rsi/Qwen3-4B-RentPO`** *(Cross-Arch #3)* | `Qwen3-4B` (4B) | Pure Full-Attention Dense | `1.00` | Standard `vLLM` (`hermes`, `T=0.6`) | Finalizing 30-step run (`-10.1%` thoughts at Step 10, `0.00 pp` Dev-85 drop, `100%` zero-tool canary) | *(updating upon seal)* |
+| **`para-rsi/Qwen3.5-4B-RentPO`** *(Cross-Arch #2)* | `Qwen3.5-4B` (4B) | Hybrid-GDN Dense | `0.25` | Standard `vLLM` (`qwen3_xml`, `T=0.6`) | `Dev-85 52.35%` (`+7.65 pp`), `zt_canary 100.0%` (`0.0%` spurious), `th -9.9%`, `BFCL-MT 45.50%` (`+36.62 pp` full rescue vs naive `8.88%`), `ST-ID 4k 41.33%` (`-2.3%` th) | `288b2a44...` |
+| **`para-rsi/Qwen3-4B-RentPO`** *(Cross-Arch #3)* | `Qwen3-4B` (4B) | Pure Full-Attention Dense | `1.00` | Standard `vLLM` (`hermes`, `T=0.6`) | `Dev-85 27.65%` (`+2.35 pp`), `zt_canary 100.0%` (`0.0%` spurious), OOD `ST-ID 4k 23.11%` (`+2.67 pp`) / `8k 24.00%` (`+1.33 pp`) | `3417e9c9...` |
 
 ## 2. Cross-Scale Reference Backbones Evaluated (`2.6B → 26.4B MoE`)
 

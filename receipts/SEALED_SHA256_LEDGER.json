@@ -80,6 +80,8 @@
       "Qwen3.5-4B (4B Dense)": {"correct": 365, "n": 800, "acc_pct": 45.62},
       "B2-v2 Step 30 (Qwen3.5-4B+RentPO)": {"correct": 364, "n": 800, "acc_pct": 45.50, "model_sha": "00fd68a4", "note": "+36.62pp complete OOD rescue from naive B2@100 (8.88%)"},
       "B2@100 (Naive Dense RLVR, no KL/ZT)": {"correct": 71, "n": 800, "acc_pct": 8.88, "receipt_sha": "7a4be7f0"},
+      "Qwen3-4B (4B Full-Attn Base)": {"correct": 230, "n": 800, "acc_pct": 28.75, "model_sha": "328a91d3"},
+      "Qwen3-4B+RentPO (Step 30, Full-Attn)": {"correct": 225, "n": 800, "acc_pct": 28.12, "model_sha": "de3ce0cb", "note": "Zero OOD collapse (-0.62pp vs Base, +4 on miss_param) alongside Dev-85 +2.35pp & ST-ID +2.67pp"},
       "Native Dory r=2": {"correct": 341, "n": 800, "acc_pct": 42.62},
       "Native Dory r=4": {"correct": 326, "n": 800, "acc_pct": 40.75},
       "s1 Budget Forcing (r=2, b=512)": {"correct": 296, "n": 800, "acc_pct": 37.00, "receipt_sha": "809a5a61"},
