@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 760" width="1560" height="760">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+      .h1 { font-size: 28px; font-weight: 800; fill: #0F172A; letter-spacing: -0.5px; }
+      .sub { font-size: 15px; font-weight: 500; fill: #475569; }
+      .panel-hdr { font-size: 17px; font-weight: 800; fill: #FFFFFF; }
+      .title { font-size: 16px; font-weight: 800; }
+      .body { font-size: 13.5px; font-weight: 500; }
+      .bold { font-size: 13.5px; font-weight: 700; }
+      .small { font-size: 12px; font-weight: 500; }
+      .pill { font-size: 12px; font-weight: 800; }
+      .big { font-size: 30px; font-weight: 900; letter-spacing: -0.6px; }
+    </style>
+
+    <filter id="cardShadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="redHdr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B91C1C"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <linearGradient id="blueHdr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F4C81"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="rentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+    <linearGradient id="darkStrip" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1560" height="760" rx="18" fill="url(#bgGrad)"/>
+
+  <!-- Top Plain-English Title Banner -->
+  <text x="44" y="54" class="sans h1">The 5-Second Intuition: Sticky Notes Pay Rent. Thinking in Your Head Pays a Toll.</text>
+  <text x="44" y="80" class="sans sub">Why a long-running AI agent shouldn't write down every scratch step — and how a 4B looped model beats a 9B dense model by +25.3 pp.</text>
+
+  <!-- ========================================================================= -->
+  <!-- LEFT CARD: THE OLD WAY (TOKENS PAY RENT)                                  -->
+  <!-- ========================================================================= -->
+  <rect x="36" y="102" width="728" height="466" rx="16" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <path d="M 36 118 Q 36 102 52 102 L 748 102 Q 764 102 764 118 L 764 148 L 36 148 Z" fill="url(#redHdr)"/>
+  <text x="58" y="132" class="sans panel-hdr">OLD WAY: Write Everything as Thinking Tokens  →  Context Rent Explodes</text>
+
+  <!-- Analogy Subtitle -->
+  <rect x="56" y="164" width="688" height="46" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.1"/>
+  <text x="74" y="185" class="sans bold" fill="#991B1B">Like sticking scratch sticky notes onto your desk on Turn 1:</text>
+  <text x="74" y="203" class="sans small" fill="#7F1D1D">Every written thought stays in KV memory and gets re-read on Turn 2, Turn 3, ..., Turn T.</text>
+
+  <!-- Turn Columns -->
+  <text x="150" y="236" class="mono small" fill="#64748B">Turn 1</text>
+  <text x="300" y="236" class="mono small" fill="#64748B">Turn 2</text>
+  <text x="450" y="236" class="mono small" fill="#64748B">Turn 3</text>
+  <text x="615" y="236" class="mono small" fill="#64748B">... Turn 20</text>
+
+  <line x1="142" y1="244" x2="142" y2="394" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="292" y1="244" x2="292" y2="394" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="442" y1="244" x2="442" y2="394" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="592" y1="244" x2="592" y2="394" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="736" y1="244" x2="736" y2="394" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+  <!-- Row 1: Early Scratch Thought -->
+  <text x="58" y="274" class="sans bold" fill="#9A3412">Turn 1</text>
+  <rect x="116" y="254" width="60" height="30" rx="6" fill="#C2410C"/>
+  <text x="146" y="273" text-anchor="middle" class="mono pill" fill="#FFFFFF">note</text>
+  <rect x="180" y="254" width="556" height="30" rx="6" fill="url(#rentGrad)" opacity="0.92"/>
+  <text x="458" y="274" text-anchor="middle" class="sans pill" fill="#FFFFFF">Pays KV rent for 19 MORE TURNS — even if never needed again!</text>
+
+  <!-- Row 2 -->
+  <text x="58" y="316" class="sans bold" fill="#9A3412">Turn 2</text>
+  <rect x="266" y="296" width="60" height="30" rx="6" fill="#C2410C"/>
+  <text x="296" y="315" text-anchor="middle" class="mono pill" fill="#FFFFFF">note</text>
+  <rect x="330" y="296" width="406" height="30" rx="6" fill="url(#rentGrad)" opacity="0.80"/>
+  <text x="533" y="316" text-anchor="middle" class="sans pill" fill="#7C2D12">Pays KV rent for 18 more turns</text>
+
+  <!-- Row 3 -->
+  <text x="58" y="358" class="sans bold" fill="#9A3412">Turn 3</text>
+  <rect x="416" y="338" width="60" height="30" rx="6" fill="#C2410C"/>
+  <text x="446" y="357" text-anchor="middle" class="mono pill" fill="#FFFFFF">note</text>
+  <rect x="480" y="338" width="256" height="30" rx="6" fill="url(#rentGrad)" opacity="0.68"/>
+  <text x="608" y="358" text-anchor="middle" class="sans pill" fill="#7C2D12">Pays KV rent × 17</text>
+
+  <!-- Bottom Pain Points -->
+  <rect x="56" y="408" width="334" height="140" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.3"/>
+  <text x="74" y="436" class="sans big" fill="#C2410C">3.64×</text>
+  <text x="172" y="428" class="sans bold" fill="#7C2D12">Prompt Bloat</text>
+  <text x="172" y="446" class="sans small" fill="#9A3412">Measured across 9,000 episodes</text>
+  <line x1="74" y1="462" x2="372" y2="462" stroke="#FED7AA" stroke-width="1"/>
+  <text x="74" y="484" class="sans body" fill="#7C2D12">• Early scratch work inflates KV memory</text>
+  <text x="74" y="506" class="sans body" fill="#7C2D12">• Flat penalties crush late verification</text>
+  <text x="74" y="528" class="sans body" fill="#7C2D12">• No-rent RL drifts into repetition loops</text>
+
+  <rect x="404" y="408" width="340" height="140" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"/>
+  <text x="422" y="436" class="sans big" fill="#B91C1C">58.9%</text>
+  <text x="530" y="428" class="sans bold" fill="#7F1D1D">9B Dense Ceiling</text>
+  <text x="530" y="446" class="sans small" fill="#991B1B">ST-ID (8k) · 2.25× larger</text>
+  <line x1="422" y1="462" x2="726" y2="462" stroke="#FECACA" stroke-width="1"/>
+  <text x="422" y="484" class="sans body" fill="#7F1D1D">• Dense 4B hits hard ceiling: 44.0%</text>
+  <text x="422" y="506" class="sans body" fill="#7F1D1D">• Full-Attn 4B hits ceiling: 22.7%</text>
+  <text x="422" y="528" class="sans body" fill="#7F1D1D">• Writing alone scales only ADDITIVELY</text>
+
+  <!-- ========================================================================= -->
+  <!-- RIGHT CARD: THE RENTPO WAY (LOOP TRANSIENT WORK, WRITE REUSABLE STATE)    -->
+  <!-- ========================================================================= -->
+  <rect x="796" y="102" width="728" height="466" rx="16" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <path d="M 796 118 Q 796 102 812 102 L 1508 102 Q 1524 102 1524 118 L 1524 148 L 796 148 Z" fill="url(#blueHdr)"/>
+  <text x="818" y="132" class="sans panel-hdr">RENTPO WAY: Loop Scratch Work in Your Head · Write Only What's Reused</text>
+
+  <!-- Analogy Subtitle -->
+  <rect x="816" y="164" width="688" height="46" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
+  <text x="834" y="185" class="sans bold" fill="#1E3A8A">Like doing quick mental math, and only writing the final conclusion on a sticky note:</text>
+  <text x="834" y="203" class="sans small" fill="#1E40AF">Under last-loop KV caching, extra loops pay a 1-time compute toll and leave ZERO extra KV slots.</text>
+
+  <!-- Concrete Example Box 1: Transient Scratch Work -> LOOP -->
+  <rect x="816" y="226" width="336" height="168" rx="12" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.5"/>
+  <rect x="832" y="240" width="136" height="24" rx="12" fill="#0284C7"/>
+  <text x="900" y="256" text-anchor="middle" class="sans pill" fill="#FFFFFF">CASE 1: LOOP IT</text>
+  <text x="832" y="286" class="sans title" fill="#0C4A6E">Warehouse Transfer Trace</text>
+  <text x="832" y="308" class="sans body" fill="#334155">Needed NOW (0 later reuses),</text>
+  <text x="832" y="328" class="sans body" fill="#334155">many turns left (high H).</text>
+  <rect x="832" y="344" width="304" height="36" rx="8" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.1"/>
+  <text x="984" y="367" text-anchor="middle" class="sans bold" fill="#0369A1">Run extra loop pass → 0 extra KV slots!</text>
+
+  <!-- Concrete Example Box 2: Reusable State -> WRITE -->
+  <rect x="1168" y="226" width="336" height="168" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+  <rect x="1184" y="240" width="150" height="24" rx="12" fill="#059669"/>
+  <text x="1259" y="256" text-anchor="middle" class="sans pill" fill="#FFFFFF">CASE 2: WRITE IT</text>
+  <text x="1184" y="286" class="sans title" fill="#064E3B">"Refund Eligible = True"</text>
+  <text x="1184" y="308" class="sans body" fill="#334155">Reused by 3+ later turns (high m),</text>
+  <text x="1184" y="328" class="sans body" fill="#334155">short &amp; cheap to keep in context.</text>
+  <rect x="1184" y="344" width="304" height="36" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.1"/>
+  <text x="1336" y="367" text-anchor="middle" class="sans bold" fill="#047857">Write once → read free on later turns!</text>
+
+  <!-- Bottom Win Cards -->
+  <rect x="816" y="408" width="336" height="140" rx="12" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="834" y="436" class="sans big" fill="#0F4C81">84.2%</text>
+  <text x="942" y="428" class="sans bold" fill="#0F4C81">Single 4B RentPO</text>
+  <text x="942" y="446" class="sans small" fill="#1D4ED8">+25.3 pp OVER 9B dense (58.9%)!</text>
+  <line x1="834" y1="462" x2="1134" y2="462" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="834" y="484" class="sans body" fill="#1E3A8A">• Loops MULTIPLY state-tracking capacity</text>
+  <text x="834" y="506" class="sans body" fill="#1E3A8A">• 4B beats 9B on ST-ID 4k (+8.2pp) &amp; 8k</text>
+  <text x="834" y="528" class="sans body" fill="#1E3A8A">• Ties 9B on BFCL-MT &amp; ST-OOD (49.6%)</text>
+
+  <rect x="1168" y="408" width="336" height="140" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="1.4"/>
+  <text x="1186" y="436" class="sans big" fill="#047857">−10.3%</text>
+  <text x="1310" y="428" class="sans bold" fill="#065F46">Shorter Thoughts</text>
+  <text x="1310" y="446" class="sans small" fill="#047857">τ²-bench · −7.2% ST-OOD</text>
+  <line x1="1186" y1="462" x2="1486" y2="462" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="1186" y="484" class="sans body" fill="#064E3B">• Shorter on ALL 11/11 horizons (H=0..10)</text>
+  <text x="1186" y="506" class="sans body" fill="#064E3B">• 0% vLLM plugin overhead at 64k context</text>
+  <text x="1186" y="528" class="sans body" fill="#064E3B">• General skills intact: IFEval +2.6 pp</text>
+
+  <!-- ========================================================================= -->
+  <!-- BOTTOM DARK TAKEAWAY BAR: THE GOLDEN RULE                                 -->
+  <!-- ========================================================================= -->
+  <rect x="36" y="592" width="1488" height="136" rx="16" fill="url(#darkStrip)" filter="url(#cardShadow)"/>
+  <text x="64" y="626" class="sans pill" fill="#38BDF8">THE WRITE-OR-LOOP RULE IN ONE LINE  (PURE PHYSICS — NO MAGIC HYPERPARAMETERS)</text>
+
+  <!-- 3 Takeaways inside bottom bar -->
+  <rect x="64" y="642" width="456" height="68" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.1"/>
+  <text x="82" y="667" class="sans bold" fill="#FDBA74">1. When do extra loops help?</text>
+  <text x="82" y="692" class="sans small" fill="#E2E8F0">Huge boost on state tracking &amp; binding; ~0 on pure recall.</text>
+
+  <rect x="542" y="642" width="474" height="68" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.1"/>
+  <text x="560" y="667" class="sans bold" fill="#7DD3FC">2. When should an agent write vs. loop?</text>
+  <text x="560" y="692" class="sans small" fill="#E2E8F0">Longer horizon H → Loop.  More future reuses m → Write.</text>
+
+  <rect x="1038" y="642" width="458" height="68" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.1"/>
+  <text x="1056" y="667" class="sans bold" fill="#6EE7B7">3. Why does RentPO beat flat penalties?</text>
+  <text x="1056" y="692" class="sans small" fill="#E2E8F0">Prices every thought by remaining turns H = T − t (not flat).</text>
+</svg>

@@ -2,26 +2,44 @@
 
 # RentPO：Tokens Pay Rent, Loops Pay a Toll
 
-### 面向长程多轮智能体的预算条件测试时计算分配框架、物理定律、基准与零开销 vLLM 插件
+### 别再让每一步思考草稿持续交 KV「房租」—— 临时心算留在循环里，后面还要用的结论才写进上下文
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Scale: 2.6B to 26.4B MoE](https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E8%A7%84%E6%A8%A1-2.6B_%E2%86%92_26.4B_MoE-0b5394.svg)](#%E8%B7%A8%E6%9E%B6%E6%9E%84%E4%B8%8E%E8%B7%A8%E5%B0%BA%E5%BA%A6%E6%B3%9B%E5%8C%9626b--264b-moe)
 [![Receipts: SHA-256 Verified](https://img.shields.io/badge/%E5%AE%9E%E9%AA%8C%E5%9B%9E%E6%89%A7-SHA--256_%E5%85%A8%E9%93%BE%E6%A0%A1%E9%AA%8C-6a1b9a.svg)](receipts/SEALED_SHA256_LEDGER.json)
 
-**[English README](README.md)** · **[核心亮点](#-四大核心亮点)** · **[跨架构 2.6B→26.4B 矩阵](#-跨架构与跨尺度泛化26b--264b-moe)** · **[模型卡片](models/MODEL_CARDS.md)** · **[SHA-256 总账](receipts/SEALED_SHA256_LEDGER.json)**
+**[English README](README.md)** · **[30 秒大白话看懂](#-30-秒大白话看懂核心-insight)** · **[核心亮点](#-四大核心亮点)** · **[跨架构矩阵](#-跨架构与跨尺度泛化26b--264b-moe)** · **[模型卡片](models/MODEL_CARDS.md)** · **[SHA-256 总账](receipts/SEALED_SHA256_LEDGER.json)**
 
 </div>
 
 ---
 
-> **一句话讲透核心物理规律：**
->
-> 长程多轮智能体在推理时支付两种截然不同的物理货币：**写入上下文的思考 token 要按剩余轮数 $H_t = T - t$ 持续交「KV 租金」**；而 `last-loop` 缓存下**多跑一次共享层循环只需付一次性「计算过路费」**，不占额外持久 KV 槽位。
-> **RentPO** 将这两类物理成本直接写进多轮 RLVR 目标——让**单一冻结的 4B 模型**在 `ST-ID` 上**领先 2.25 倍大的 9B 稠密模型 `+8.2 pp (4k)` / `+25.3 pp (8k 达 84.2%)`**、**逼近 6.6 倍大的 26.4B MoE**、**比整条轨迹标量归因 (`A2`) 高出 `+6.0 pp (p=0.0073)` 且比固定 `r=2` 无深度 token (`T2`) 高出 `+4.0 pp`**，并在跨基准多轮对话中**压缩 `6.7%–10.3%` 思考 token**，单卡 H100 `64k` 插件零并发开销。
+<p align="center">
+  <img src="figures/assets/rentpo-intuition-cn.png" alt="5 秒大白话看懂 RentPO：写到上下文里要交房租，在脑子里循环只需交一次过路费" width="100%">
+  <br>
+  <em><b>5 秒图解核心 Insight：</b>写进多轮历史的思考草稿每一轮都在持续交 KV 房租；而把临时推演放进循环深度里心算，只需付一次算力过路费，留下 0 额外持久 KV 槽位。（<a href="figures/visuals/rentpo-intuition-cn.svg">高清矢量 SVG</a> · <a href="README.md">English Version</a>）</em>
+</p>
 
-![RentPO 端到端系统架构与双货币物理规律](figures/assets/rentpo-architecture.png)
+## 💡 30 秒大白话看懂核心 Insight
 
-[矢量 SVG 源文件](figures/visuals/rentpo-architecture.svg) · [HTML 预览](figures/visuals/rentpo-architecture.html)
+今天的推理模型习惯「把思考全写出来」。在**单轮**做数学题时这没毛病——写完就结束了。
+
+但在一个动辄 **20 轮的真实多轮 Agent 任务**里，这会悄悄引爆一场「显存房租灾难」：
+
+- **📝 写进上下文 = 在办公桌上贴便利贴（`Tokens Pay Rent`）**：你在第 1 轮随手写下的 300 字草稿，后面第 2、3、…、20 轮都要一直占着 KV 显存、轮轮重读——哪怕第 2 轮以后根本用不上。我们在 9,000 局多轮实测中测出，这会让上下文输入暴涨 **`3.64×`**。
+- **🧠 多跑共享层循环 = 在脑子里快速心算（`Loops Pay a Toll`）**：循环 Transformer（Looped Transformer）可以让同一个 token 多过几遍共享层（`r = 1, 2, 4`）。在 `last-loop` 缓存下，多循环几遍**只花一次算力（过路费）**，**不占任何额外持久 KV 槽位**，同时让状态追踪容量呈**乘法级提升**。
+
+> **举个客服 Agent 的直白例子：**
+> - **推演一遍临时仓库调拨链路**（只当前这一轮用、后面还剩 15 轮）→ **进循环在脑子里算完就行**，不给后面留 KV 房租。
+> - **记下「客户符合退款资格」**（短短几个字、后面 3 轮以上都要反复查）→ **写进上下文存一次**，后面轮轮直接读。
+
+**RentPO** 把这本「房租 vs. 过路费」的物理账本直接写进了多轮强化学习（RLVR）：不再一刀切地惩罚长度，而是**按每轮剩余轮数 `H = T − t` 精准收租**——早轮少写废话、晚轮放心验证、临时推理进循环：
+
+| 对比维度 | 传统多轮 Agent / 一刀切长度惩罚 | **RentPO（单一冻结 4B 模型）** |
+|---|---|---|
+| **草稿成本控制** | 什么都往历史写 → `3.64×` 上下文暴涨；一刀切剪枝会误伤最后一轮验证 | 按剩余轮数 `H = T − t` 精准计费 → **全 11/11 剩余视界桶稳定省 `-6.7%` ~ `-10.3%` 思考** |
+| **长程状态追踪（`ST-ID 8k`）** | 9B 稠密卡死在 `58.9%`；4B 稠密卡死在 `44.0%`（全注意力 `22.7%`） | **`84.2%`**（**反超 `2.25×` 大的 9B 稠密 `+25.3 分`**，直逼 `6.6×` 大的 `26.4B MoE` `89.8%`） |
+| **真实工具调用与部署** | 硬截断直接崩盘（`ST-ID 8.2%`）；朴素稠密 RLVR 崩塌（`BFCL-MT 8.88%`） | `BFCL-MT (46.1%)` / `ST-OOD (49.6%)` 打平 9B；`τ² retail` 反超 9B（`78.5%`）；**单卡 H100 `64k` 插件 `0%` 并发开销** |
 
 ---
 
@@ -39,6 +57,16 @@
    - 揭示朴素稠密 RLVR 为何在 OOD 多轮工具调用崩盘（`BFCL-MT 8.88%`、`τ² 0%`），仅用两项原则性机制（**截断 Schulman $k_3$ KL 锚定 $\beta=0.04$** + **31% 零工具澄清轮**）就在 `Qwen3.5-4B` 上彻底治愈：**`BFCL-MT` 从 `8.88%` 满血拉回 `45.50%`（`+36.62 pp`，与基座 `45.62%` 仅差 1 题）**、**`Dev-85 +7.65 pp`（`44.7% → 52.4%`）**、**零工具金丝雀 `0% → 100%`（假调用 `100% → 0%`）**、**思考压缩 `-9.9%`**；同配方零修改迁移至纯全注意力 `Qwen3-4B`，再获 **`Dev-85 +2.35 pp`** 与 **OOD `ST-ID` `4k +2.67 pp / 8k +1.33 pp`**！
 
 ![RentPO 帕累托前沿、11/11 全视界压降与 H100 实测收益](figures/assets/pareto_frontier.png)
+
+---
+
+## 🏗️ 端到端系统架构与训练原理
+
+<p align="center">
+  <img src="figures/assets/rentpo-architecture.png" alt="RentPO 端到端系统架构与双货币物理规律" width="100%">
+  <br>
+  <em><b>系统架构总览：</b>双货币物理定价（KV 租金 vs. 循环过路费）、逐轮后缀归因 RentPO 训练与跨架构稳定器、零开销 <code>dory_turn</code> vLLM 推理插件。（<a href="figures/visuals/rentpo-architecture.svg">矢量 SVG 源文件</a> · <a href="figures/visuals/rentpo-architecture.html">HTML 预览</a>）</em>
+</p>
 
 ---
 

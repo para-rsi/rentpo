@@ -2,29 +2,45 @@
 
 # RentPO: Tokens Pay Rent, Loops Pay a Toll
 
-### Budget-Conditioned Test-Time Compute Allocation for Long-Horizon Agents
+### Stop paying KV rent on scratchpad thoughts. Think transient steps in recurrent loops; write only what later turns reuse.
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Scale: 2.6B to 26.4B MoE](https://img.shields.io/badge/Scale-2.6B_%E2%86%92_26.4B_MoE-0b5394.svg)](#cross-architecture--cross-scale-generalization-26b--264b-moe)
 [![Architectures: 5 Families](https://img.shields.io/badge/Architectures-Looped_%7C_MoE_%7C_Hybrid--GDN_%7C_Full--Attn-2e7d32.svg)](#cross-architecture--cross-scale-generalization-26b--264b-moe)
 [![Receipts: SHA-256 Verified](https://img.shields.io/badge/Receipts-SHA--256_Verified-6a1b9a.svg)](receipts/SEALED_SHA256_LEDGER.json)
 
-**[中文版 README](README_CN.md)** · **[Quick Start](#-quick-start)** · **[Cross-Architecture Matrix](#-cross-architecture--cross-scale-generalization-26b--264b-moe)** · **[Model Cards](models/MODEL_CARDS.md)** · **[SHA-256 Ledger](receipts/SEALED_SHA256_LEDGER.json)**
+**[中文版 README](README_CN.md)** · **[5-Second Intuition](#-in-30-seconds-the-plain-english-intuition)** · **[Key Results](#-why-rentpo-four-headline-findings)** · **[Quick Start](#-quick-start)** · **[Model Cards](models/MODEL_CARDS.md)** · **[SHA-256 Ledger](receipts/SEALED_SHA256_LEDGER.json)**
 
 </div>
 
 ---
 
-> **TL;DR — One Physical Principle Behind Long-Horizon Reasoning:**
->
-> In multi-turn agents, **written thinking tokens pay *KV context rent*** across every remaining turn $H_t = T - t$, whereas **extra recurrent loop passes pay a transient *per-loop compute toll*** without adding persistent KV slots.
-> **RentPO** prices both physical currencies directly into multi-turn RLVR—enabling a **single frozen 4B model** to **beat 2.25× larger 9B dense models by +8.2 pp (4k) and +25.3 pp (8k, reaching 84.2%)**, **chase a 6.6× larger 26.4B MoE**, **outperform trajectory-scalar cost attribution (`A2`) by +6.0 pp (`p=0.0073`) and fixed-`r=2` no-depth training (`T2`) by +4.0 pp**, and **cut multi-turn thinking tokens by 6.7%–10.3% across all horizons** with zero `vLLM` plugin overhead at 64k.
-
 <p align="center">
-  <img src="figures/assets/rentpo-architecture.png" alt="RentPO Architecture: Dual-Currency Physical Laws, RLVR Post-Training, and Zero-Overhead vLLM Serving" width="100%">
+  <img src="figures/assets/rentpo-intuition.png" alt="The 5-Second Intuition: Sticky Notes Pay Rent, Thinking in Your Head Pays a Toll" width="100%">
   <br>
-  <em><b>System Overview.</b> Dual test-time currencies (KV context rent vs. per-loop compute toll), RentPO multi-turn RLVR with cross-architecture stabilizers, zero-overhead <code>dory_turn</code> vLLM serving, and verified highlights across 2.6B → 26.4B MoE. (<a href="figures/visuals/rentpo-architecture.svg">Vector SVG</a> · <a href="figures/visuals/rentpo-architecture.html">HTML Viewer</a>)</em>
+  <em><b>The 5-Second Intuition.</b> Writing early scratchpad thoughts into multi-turn history pays KV rent on every remaining turn; looping transient reasoning in hidden state pays a one-time compute toll with zero extra KV slots. (<a href="figures/visuals/rentpo-intuition.svg">Vector SVG</a> · <a href="README_CN.md">中文图解</a>)</em>
 </p>
+
+## 💡 In 30 Seconds: The Plain-English Intuition
+
+Most reasoning agents think out loud by writing thousands of thinking tokens into the conversation history. In a **single-turn** math question, that's fine—the conversation ends immediately.
+
+In a **20-turn real-world agent**, it creates a silent memory tax:
+
+- **📝 Sticky notes on your desk (`Tokens Pay Rent`)**: Every scratchpad token written on Turn 1 stays in KV cache and gets re-read on Turn 2, Turn 3, …, Turn 20—even if you only needed it for one step. Across 9,000 multi-turn episodes, that inflates prompt volume by **`3.64×`**.
+- **🧠 Doing math in your head (`Loops Pay a Toll`)**: A looped Transformer can pass the same token through shared layers multiple times (`r = 1, 2, 4`). Under `last-loop` KV caching, extra passes cost a **one-time compute toll** and leave **zero extra KV slots** behind—while multiplying state-tracking capacity.
+
+> **One Concrete Rule (Customer-Support Agent Example):**
+> - **Tracing a one-off warehouse transfer** (only needed right now, 15 turns left) → **Loop it in hidden state.** Zero persistent KV rent.
+> - **Storing `"Refund Eligible = True"`** (short fact reused on 3+ later turns) → **Write it once to context.** Free to read later.
+
+**RentPO** bakes this physical price tag directly into multi-turn reinforcement learning (RLVR), pricing every thought by its remaining turns `H = T − t` instead of a flat length penalty:
+
+| Dimension | Standard Agents / Flat Penalties | **RentPO (Single Frozen 4B Model)** |
+|---|---|---|
+| **Scratchpad cost** | Writes everything out → `3.64×` prompt bloat; flat penalties hurt late verification | Prices every thought by remaining horizon `H = T − t` → **`-6.7%` to `-10.3%` fewer thoughts** across **all `11/11` horizons** |
+| **Long-horizon state tracking (`ST-ID 8k`)** | Dense `9B` stalls at `58.9%`; dense `4B` stalls at `44.0%` (`22.7%` full-attn) | **`84.2%`** (**`+25.3 pp` over `2.25×` larger `9B`**, chasing `6.6×` larger `26.4B MoE` `89.8%`) |
+| **Real multi-turn tool use & serving** | Naive truncation crashes (`8.2%` `ST-ID`); naive dense RLVR collapses (`8.88%` `BFCL-MT`) | Matches `9B` on `BFCL-MT` (`46.1%`) & `ST-OOD` (`49.6%`); beats `9B` on `τ² retail` (`78.5%`); **`0%` `vLLM` plugin overhead at `64k`** |
 
 ---
 
@@ -41,6 +57,16 @@
   <img src="figures/assets/pareto_frontier.png" alt="RentPO Pareto Frontier, 11/11 Horizon Trimming, and H100 Measured Gains" width="100%">
   <br>
   <em><b>Figure 1.</b> (a) Same-checkpoint budget scaling on compositional state tracking: 4B looped RentPO reaches <b>84.2%</b> at b=8k vs. dense 4B ceilings (44.0% / 22.7%). (b) RentPO trims thoughts strictly below native across all 11/11 remaining horizons (-783k tokens). (c) Verified multi-turn thought and KV reductions across benchmarks.</em>
+</p>
+
+---
+
+## 🏗️ How RentPO Works Under the Hood
+
+<p align="center">
+  <img src="figures/assets/rentpo-architecture.png" alt="RentPO Architecture: Dual-Currency Physical Laws, RLVR Post-Training, and Zero-Overhead vLLM Serving" width="100%">
+  <br>
+  <em><b>System Architecture.</b> Dual test-time currencies (KV context rent vs. per-loop compute toll), RentPO turn-level suffix RLVR with cross-architecture stabilizers, zero-overhead <code>dory_turn</code> vLLM serving, and verified highlights across 2.6B → 26.4B MoE. (<a href="figures/visuals/rentpo-architecture.svg">Vector SVG</a> · <a href="figures/visuals/rentpo-architecture.html">HTML Viewer</a>)</em>
 </p>
 
 ---
@@ -195,7 +221,7 @@ rentpo/
 │   ├── objective.py           # Exact Eq. (6)-(8): S(τ)-gated suffix LOO, TIS+dual-clip, L_const, k3 KL
 │   └── serving/dory_turn/     # Zero-overhead vLLM per-turn recurrent depth plugin
 ├── statetrack/                # Deterministic, zero-leakage multi-turn StateTrack benchmark & verifier
-├── figures/                   # Paper plotting code, sealed JSON/CSV data, and Retina PNGs
+├── figures/                   # Plotting code, sealed JSON/CSV data, intuition & architecture SVGs/PNGs
 ├── models/MODEL_CARDS.md      # Planned HuggingFace weights & serving commands
 ├── receipts/                  # Machine-verifiable SHA-256 experimental ledger
 ├── scripts/verify_receipts.py # Automated Lockbox & monotonicity verifier

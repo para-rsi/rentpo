@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 760" width="1560" height="760">
+  <defs>
+    <style>
+      .cn { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace; }
+      .h1 { font-size: 29px; font-weight: 800; fill: #0F172A; }
+      .sub { font-size: 15.5px; font-weight: 500; fill: #475569; }
+      .panel-hdr { font-size: 17.5px; font-weight: 800; fill: #FFFFFF; }
+      .title { font-size: 16.5px; font-weight: 800; }
+      .body { font-size: 14px; font-weight: 500; }
+      .bold { font-size: 14px; font-weight: 700; }
+      .small { font-size: 12.5px; font-weight: 500; }
+      .pill { font-size: 12.5px; font-weight: 800; }
+      .big { font-size: 30px; font-weight: 900; letter-spacing: -0.5px; }
+    </style>
+
+    <filter id="cardShadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="redHdr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B91C1C"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <linearGradient id="blueHdr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F4C81"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="rentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+    <linearGradient id="darkStrip" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1560" height="760" rx="18" fill="url(#bgGrad)"/>
+
+  <!-- Top Plain-Chinese Title Banner -->
+  <text x="44" y="54" class="cn h1">5 秒大白话看懂 RentPO：写到上下文里要「交房租」，在脑子里循环只需「交一次过路费」</text>
+  <text x="44" y="82" class="cn sub">为什么长程智能体不该把每一步草稿都写进历史——以及为什么单一 4B 循环模型能反超 9B 稠密模型 +25.3 分</text>
+
+  <!-- ========================================================================= -->
+  <!-- LEFT CARD: 传统做法（全写进上下文 → 房租爆炸）                              -->
+  <!-- ========================================================================= -->
+  <rect x="36" y="102" width="728" height="466" rx="16" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <path d="M 36 118 Q 36 102 52 102 L 748 102 Q 764 102 764 118 L 764 148 L 36 148 Z" fill="url(#redHdr)"/>
+  <text x="58" y="132" class="cn panel-hdr">传统做法：把所有思考草稿都写进对话历史 → 越早写，房租越贵</text>
+
+  <!-- Analogy Subtitle -->
+  <rect x="56" y="164" width="688" height="46" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.1"/>
+  <text x="74" y="185" class="cn bold" fill="#991B1B">好比第 1 轮就在办公桌上贴满草稿便利贴：</text>
+  <text x="74" y="203" class="cn small" fill="#7F1D1D">每写一个思考 token，后面第 2、3、…、20 轮都要一直占着 KV 显存、轮轮重读，持续交「房租」。</text>
+
+  <!-- Turn Columns -->
+  <text x="150" y="236" class="cn small" fill="#64748B">第 1 轮</text>
+  <text x="300" y="236" class="cn small" fill="#64748B">第 2 轮</text>
+  <text x="450" y="236" class="cn small" fill="#64748B">第 3 轮</text>
+  <text x="618" y="236" class="cn small" fill="#64748B">… 第 20 轮</text>
+
+  <line x1="142" y1="244" x2="142" y2="394" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="292" y1="244" x2="292" y2="394" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="442" y1="244" x2="442" y2="394" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="592" y1="244" x2="592" y2="394" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="736" y1="244" x2="736" y2="394" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+  <!-- Row 1 -->
+  <text x="58" y="274" class="cn bold" fill="#9A3412">第 1 轮</text>
+  <rect x="116" y="254" width="60" height="30" rx="6" fill="#C2410C"/>
+  <text x="146" y="274" text-anchor="middle" class="cn pill" fill="#FFFFFF">草稿</text>
+  <rect x="180" y="254" width="556" height="30" rx="6" fill="url(#rentGrad)" opacity="0.92"/>
+  <text x="458" y="274" text-anchor="middle" class="cn pill" fill="#FFFFFF">后面 19 轮持续交 KV 房租 —— 哪怕以后根本用不上！</text>
+
+  <!-- Row 2 -->
+  <text x="58" y="316" class="cn bold" fill="#9A3412">第 2 轮</text>
+  <rect x="266" y="296" width="60" height="30" rx="6" fill="#C2410C"/>
+  <text x="296" y="316" text-anchor="middle" class="cn pill" fill="#FFFFFF">草稿</text>
+  <rect x="330" y="296" width="406" height="30" rx="6" fill="url(#rentGrad)" opacity="0.80"/>
+  <text x="533" y="316" text-anchor="middle" class="cn pill" fill="#7C2D12">后面 18 轮继续交 KV 房租</text>
+
+  <!-- Row 3 -->
+  <text x="58" y="358" class="cn bold" fill="#9A3412">第 3 轮</text>
+  <rect x="416" y="338" width="60" height="30" rx="6" fill="#C2410C"/>
+  <text x="446" y="358" text-anchor="middle" class="cn pill" fill="#FFFFFF">草稿</text>
+  <rect x="480" y="338" width="256" height="30" rx="6" fill="url(#rentGrad)" opacity="0.68"/>
+  <text x="608" y="358" text-anchor="middle" class="cn pill" fill="#7C2D12">继续交 17 轮房租</text>
+
+  <!-- Bottom Pain Points -->
+  <rect x="56" y="408" width="334" height="140" rx="12" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.3"/>
+  <text x="74" y="436" class="cn big" fill="#C2410C">3.64×</text>
+  <text x="172" y="428" class="cn bold" fill="#7C2D12">上下文暴涨</text>
+  <text x="172" y="446" class="cn small" fill="#9A3412">9,000 局多轮实测（b=2k）</text>
+  <line x1="74" y1="462" x2="372" y2="462" stroke="#FED7AA" stroke-width="1"/>
+  <text x="74" y="484" class="cn body" fill="#7C2D12">• 早轮废话把 KV 显存和带宽拖垮</text>
+  <text x="74" y="506" class="cn body" fill="#7C2D12">• 简单一刀切剪枝会误伤最后一轮验证</text>
+  <text x="74" y="528" class="cn body" fill="#7C2D12">• 不收租金的 RL 训练会复读崩盘停训</text>
+
+  <rect x="404" y="408" width="340" height="140" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"/>
+  <text x="422" y="436" class="cn big" fill="#B91C1C">58.9%</text>
+  <text x="530" y="428" class="cn bold" fill="#7F1D1D">9B 稠密天花板</text>
+  <text x="530" y="446" class="cn small" fill="#991B1B">ST-ID 8k —— 2.25 倍参数也卡死</text>
+  <line x1="422" y1="462" x2="726" y2="462" stroke="#FECACA" stroke-width="1"/>
+  <text x="422" y="484" class="cn body" fill="#7F1D1D">• 4B Hybrid-GDN 稠密卡死在 44.0%</text>
+  <text x="422" y="506" class="cn body" fill="#7F1D1D">• 4B 纯全注意力稠密卡死在 22.7%</text>
+  <text x="422" y="528" class="cn body" fill="#7F1D1D">• 光靠多写字只是「加法」扩容</text>
+
+  <!-- ========================================================================= -->
+  <!-- RIGHT CARD: RENTPO 做法（短期心算循环，长期复用才写下）                     -->
+  <!-- ========================================================================= -->
+  <rect x="796" y="102" width="728" height="466" rx="16" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <path d="M 796 118 Q 796 102 812 102 L 1508 102 Q 1524 102 1524 118 L 1524 148 L 796 148 Z" fill="url(#blueHdr)"/>
+  <text x="818" y="132" class="cn panel-hdr">RentPO 做法：临时草稿在脑子里循环算 · 后面还要用的结论才写下来</text>
+
+  <!-- Analogy Subtitle -->
+  <rect x="816" y="164" width="688" height="46" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
+  <text x="834" y="185" class="cn bold" fill="#1E3A8A">好比中间过程先在脑子里快速心算，只把后面要反复查的结论记在便利贴上：</text>
+  <text x="834" y="203" class="cn small" fill="#1E40AF">last-loop 缓存下多循环几层只多花一次算力（过路费），不占任何额外持久 KV 槽位！</text>
+
+  <!-- Case 1: LOOP -->
+  <rect x="816" y="226" width="336" height="168" rx="12" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.5"/>
+  <rect x="832" y="240" width="144" height="24" rx="12" fill="#0284C7"/>
+  <text x="904" y="257" text-anchor="middle" class="cn pill" fill="#FFFFFF">场景 1：进循环心算</text>
+  <text x="832" y="286" class="cn title" fill="#0C4A6E">推演仓库调拨链路</text>
+  <text x="832" y="308" class="cn body" fill="#334155">只当前这一轮用（后续复用 m = 0），</text>
+  <text x="832" y="328" class="cn body" fill="#334155">且后面还剩很多轮（剩余视界 H 大）。</text>
+  <rect x="832" y="344" width="304" height="36" rx="8" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.1"/>
+  <text x="984" y="367" text-anchor="middle" class="cn bold" fill="#0369A1">多跑循环层 → 0 额外 KV 房租！</text>
+
+  <!-- Case 2: WRITE -->
+  <rect x="1168" y="226" width="336" height="168" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+  <rect x="1184" y="240" width="144" height="24" rx="12" fill="#059669"/>
+  <text x="1256" y="257" text-anchor="middle" class="cn pill" fill="#FFFFFF">场景 2：写进上下文</text>
+  <text x="1184" y="286" class="cn title" fill="#064E3B">记下「符合退款资格」</text>
+  <text x="1184" y="308" class="cn body" fill="#334155">后面还要反复用到 3 轮以上（m ≥ 3），</text>
+  <text x="1184" y="328" class="cn body" fill="#334155">字数短、复用次数多，值得长期存。</text>
+  <rect x="1184" y="344" width="304" height="36" rx="8" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.1"/>
+  <text x="1336" y="367" text-anchor="middle" class="cn bold" fill="#047857">写下一次 → 后面轮轮直接读！</text>
+
+  <!-- Bottom Win Cards -->
+  <rect x="816" y="408" width="336" height="140" rx="12" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.4"/>
+  <text x="834" y="436" class="cn big" fill="#0F4C81">84.2%</text>
+  <text x="942" y="428" class="cn bold" fill="#0F4C81">单一 4B RentPO</text>
+  <text x="942" y="446" class="cn small" fill="#1D4ED8">超 9B 稠密（58.9%）+25.3 分！</text>
+  <line x1="834" y1="462" x2="1134" y2="462" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="834" y="484" class="cn body" fill="#1E3A8A">• 循环深度让状态追踪容量「乘法」翻倍</text>
+  <text x="834" y="506" class="cn body" fill="#1E3A8A">• ST-ID 4k 赢 9B +8.2 分，8k 赢 +25.3 分</text>
+  <text x="834" y="528" class="cn body" fill="#1E3A8A">• BFCL-MT 与 ST-OOD 全面打平 9B</text>
+
+  <rect x="1168" y="408" width="336" height="140" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="1.4"/>
+  <text x="1186" y="436" class="cn big" fill="#047857">−10.3%</text>
+  <text x="1310" y="428" class="cn bold" fill="#065F46">思考全面瘦身</text>
+  <text x="1310" y="446" class="cn small" fill="#047857">τ²-bench · ST-OOD −7.2%</text>
+  <line x1="1186" y1="462" x2="1486" y2="462" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="1186" y="484" class="cn body" fill="#064E3B">• 11/11 全部剩余视界桶稳定更短</text>
+  <text x="1186" y="506" class="cn body" fill="#064E3B">• 单卡 H100 64k 插件并发零开销</text>
+  <text x="1186" y="528" class="cn body" fill="#064E3B">• 通用能力不降反升：IFEval +2.6 分</text>
+
+  <!-- ========================================================================= -->
+  <!-- BOTTOM DARK TAKEAWAY BAR: 三句核心法则                                     -->
+  <!-- ========================================================================= -->
+  <rect x="36" y="592" width="1488" height="136" rx="16" fill="url(#darkStrip)" filter="url(#cardShadow)"/>
+  <text x="64" y="626" class="cn pill" fill="#38BDF8">一句话记住全文核心规律（无需拍脑袋调参，全是物理成本说了算）</text>
+
+  <rect x="64" y="642" width="456" height="68" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.1"/>
+  <text x="82" y="667" class="cn bold" fill="#FDBA74">1. 循环什么时候最值钱？</text>
+  <text x="82" y="692" class="cn small" fill="#E2E8F0">状态追踪与变量绑定呈乘法提升；纯死记硬背几乎没用。</text>
+
+  <rect x="542" y="642" width="474" height="68" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.1"/>
+  <text x="560" y="667" class="cn bold" fill="#7DD3FC">2. 什么时候该写，什么时候该循环？</text>
+  <text x="560" y="692" class="cn small" fill="#E2E8F0">后面轮数 H 越长 → 优先循环；未来复用 m 越多 → 优先写下。</text>
+
+  <rect x="1038" y="642" width="458" height="68" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.1"/>
+  <text x="1056" y="667" class="cn bold" fill="#6EE7B7">3. RentPO 怎么把规律落到训练里？</text>
+  <text x="1056" y="692" class="cn small" fill="#E2E8F0">按每轮剩余轮数 H = T − t 精准计费，告别一刀切长度惩罚。</text>
+</svg>
