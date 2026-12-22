@@ -56,7 +56,7 @@ RentPO is not a single-checkpoint hack—the underlying **KV Rent / Loop Toll** 
 | **`Qwen3.5-4B-RentPO`** | **4B** | Hybrid-GDN Dense | `f_full = 0.25`, Dense KV | Cures naive dense RLVR OOD collapse (`8.88% → 45.50%` **`+36.62 pp`** full rescue on `BFCL-MT` matching native `45.62%` within 1 task!), **`Dev-85 +7.65 pp`** (`44.7% → 52.4%`), **`100%` zero-tool (`0%` spurious)**, **`-9.9%` thoughts**; confirms dense `r=1` `ST-ID` ceiling (`41–44%`). |
 | **`Qwen3-4B-RentPO`** | **4B** | Pure Full-Attn Dense | `f_full = 1.00`, Dense KV (`4.5×` rent/tok) | 3rd RL-trained architecture (30/30 SEALED): **`Dev-85 +2.35 pp`** (`25.3% → 27.7%`), **`100%` zero-tool**, OOD **`ST-ID` gains (`+2.67 pp` at `4k`: `20.4% → 23.1%`; `+1.33 pp` at `8k`: `22.7% → 24.0%`)**, and **zero `BFCL-MT` collapse (`28.12%` vs. `28.75%` Base, `+4` on `miss_param`)**! |
 | **`Qwen3.5-9B`** *(Anchor)* | **9B** | Hybrid-GDN Dense | `f_full = 0.25`, Dense KV | `2.25×` larger dense anchor: hits hard `58.9%` ceiling at `ST-ID 8k` (**`-25.3 pp` behind 4B `RentPO`!**), trailed on `ST-ID 4k` (`-8.7 pp`) & 2026 `AutomationBench` (`2.5×` lower strict pass, `+21.3%` more KV), matched on `ST-OOD` & `BFCL-MT`. |
-| **`Inkling-2-Mini`** *(MoE)* | **26.4B** | Looped MoE (`r=1/3/5`) | `per-pass` KV | **40,000 `StateTrack` instances & 6,000 paired episodes**: exact same Segment-Composition Law (`r=1: 36.0% → r=3: 88.9% → r=5: 89.8%` diminishing knee; held-out `k=64` zero-refit `Spearman ρ = 0.892`; dynamic routing beats fixed `r=3` by **`+0.97 pp` CI `[+0.53, +1.42]`** while saving **`35.8%` compute** vs. `r=5`). |
+| **`Inkling-2-Mini`** *(MoE)* | **26.4B** | Looped MoE (`r=1/3/5`) | `per-pass` KV | **36,000 core StateTrack rows & 6,000 paired episodes**: exact same Segment-Composition Law (`r=1: 36.0% → r=3: 88.9% → r=5: 89.8%` diminishing knee; zero-refit dynamic routing beats fixed `r=3` by **`+0.97 pp` CI `[+0.53, +1.42]`** while saving **`35.8%` compute** vs. `r=5`). |
 
 *(Note: `Qwen3.8-27B` is strictly reserved as the fixed user simulator in `τ²/τ³-bench` and intentionally excluded from agent evaluation to avoid self-simulator bias.)*
 
@@ -132,13 +132,13 @@ pytest -v
 python3 scripts/verify_receipts.py
 ```
 
-### 2. Drop-In RentPO Reward & Horizon-Aware Accounting (15 Lines)
+### 2. Drop-In RentPO Reward & Horizon-Aware Accounting (Eq. 2–8 Exact Parity)
 
 ```python
 from rentpo import (
-    DORY_4B_SPEC, INKLING_26B_MOE_SPEC, OURO_2_6B_SPEC, QWEN35_4B_SPEC,
-    RentPOConfig, TurnMetrics,
-    compute_episode_cost, compute_group_advantages, compute_rentpo_utilities,
+    DORY_4B_SPEC, CalibratedRates, RentPOConfig, Step0Normalizers,
+    TrajectoryRecord, TurnMetrics, TurnRecord,
+    compute_episode_cost, compute_turn_level_advantages,
     write_or_loop_horizon_boundary,
 )
 
@@ -151,18 +151,22 @@ turns = [
 cost = compute_episode_cost(turns, DORY_4B_SPEC, retention_mode="preserve")
 print(f"Horizon area={cost.horizon_thought_area:.0f}, KV={cost.effective_kv_mib_turns:.1f} MiB·turns, toll={cost.total_compute_toll_tokens:.0f}")
 
-# 2. Closed-form Write-or-Loop critical horizon H*
+# 2. Closed-form Write-or-Loop critical horizon H* across all (m + 1) uses (Prop. 2)
 h_star = write_or_loop_horizon_boundary(reuse_count_m=4.0, extra_loop_toll_per_tok=0.556, kv_rent_per_tok_per_turn=0.10)
 
-# 3. Zero-padded LOO RentPO advantage with KL-anchored & zero-tool clarification gating
-cfg = RentPOConfig(rho_rent=0.08, lambda_toll=0.04, beta_kl=0.04)
-u = compute_rentpo_utilities(
-    task_rewards=[1.0, 1.0, 0.0, 0.0],
-    normalized_kv_rents=[0.2, 0.8, 0.3, 0.9],
-    normalized_loop_tolls=[0.5, 0.5, 0.5, 0.5],
-    cfg=cfg,
+# 3. Exact Eq. (6)-(7) success-gated turn-level suffix utility & zero-padded LOO advantage
+cfg = RentPOConfig()  # Main Stage-1 Dory: eta_max=0.35 (24-step warmup), alpha=0.20, tis_cap=2.0, beta_kl=0.0
+t_ok = TrajectoryRecord(
+    k=0, r=2, target_turns=2, success=True,
+    turns=(TurnRecord(200, 120, 80, keep=80, window=80, match=True),
+           TurnRecord(150, 90, 40, keep=0, window=0, match=True)),
 )
-advantages = compute_group_advantages(u, cfg)
+t_fail = TrajectoryRecord(
+    k=1, r=2, target_turns=2, success=False,
+    turns=(TurnRecord(200, 200, 150, keep=150, window=150, match=True),
+           TurnRecord(150, 120, 80, keep=0, window=0, match=False)),
+)
+results = compute_turn_level_advantages({"prompt_0": [t_ok, t_fail]}, step=25, normalizers=Step0Normalizers(), rates=CalibratedRates(), cfg=cfg)
 ```
 
 ### 3. Zero-Overhead Per-Turn Loop Serving in `vLLM`
@@ -187,8 +191,8 @@ python3 -m vllm.entrypoints.openai.api_server \
 rentpo/
 ├── rentpo/
 │   ├── accounting.py          # Physical KV rent & loop toll for 6 backbones (2.6B -> 26.4B MoE)
-│   ├── laws.py                # Segment-Composition Law, closed-form H*, 2-param depth router
-│   ├── objective.py           # RentPO LOO advantage, group_token_mean, clamped k3 KL & zero-tool gate
+│   ├── laws.py                # Exact S3/A8 laws (Eq. 2-3, 5), Write-or-Loop (Eq. 4), 2-param router
+│   ├── objective.py           # Exact Eq. (6)-(8): S(τ)-gated suffix LOO, TIS+dual-clip, L_const, k3 KL
 │   └── serving/dory_turn/     # Zero-overhead vLLM per-turn recurrent depth plugin
 ├── statetrack/                # Deterministic, zero-leakage multi-turn StateTrack benchmark & verifier
 ├── figures/                   # Paper plotting code, sealed JSON/CSV data, and Retina PNGs

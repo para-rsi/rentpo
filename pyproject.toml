@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rentpo"
-version = "0.1.0"
+version = "0.2.0"
 description = "Tokens Pay Rent, Loops Pay a Toll: Budget-Conditioned Test-Time Compute Allocation for Long-Horizon Agents (RentPO & StateTrack)"
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -36,3 +36,4 @@ include = ["rentpo*", "statetrack*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
