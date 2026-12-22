@@ -166,12 +166,12 @@
 
   <!-- Task-Type Boundary Line -->
   <rect x="56" y="604" width="446" height="42" rx="8" fill="#EDF4F8" stroke="#2A6F97" stroke-width="1.1"/>
-  <text x="70" y="622" class="sans small-bold" fill="#1B4965">Segment-Composition Law (40,000 StateTrack, ρ = 0.892):</text>
+  <text x="70" y="622" class="sans small-bold" fill="#1B4965">Segment-Composition Law (36k Core, k=64 ρ = 0.90–0.92):</text>
   <text x="70" y="638" class="sans small" fill="#334155">Depth multiplies state-tracking/FSM capacity; zero gain on factual recall.</text>
 
   <!-- Bottom Write-or-Loop Boundary Pill -->
   <rect x="40" y="672" width="478" height="56" rx="10" fill="#0F172A"/>
-  <text x="58" y="695" class="sans badge-txt" fill="#FDBA74">WRITE-OR-LOOP BOUNDARY  H* = (m · Δc_loop − c_write) / (f_full · c_rent)</text>
+  <text x="58" y="695" class="sans badge-txt" fill="#FDBA74">WRITE-OR-LOOP BOUNDARY  H* = ((m+1)·c_d·Δr − ℓ_z·g) / (ℓ_z·ρ)</text>
   <text x="58" y="715" class="sans small" fill="#E2E8F0">Keep short-term state in Loops (toll)  ·  Write reusable state to Context (rent)</text>
 
   <!-- Arrow Col 1 -> Col 2 -->
@@ -198,10 +198,10 @@
 
   <!-- Step 2: Dual-Currency Billing -->
   <rect x="812" y="192" width="378" height="72" rx="8" fill="#EDF4F8" stroke="#1B4965" stroke-width="1.6"/>
-  <text x="826" y="213" class="sans small-bold" fill="#1B4965">2. Dual-Currency Trajectory Utility</text>
-  <text x="826" y="233" class="mono formula" fill="#0F172A">U_i = R_task − ρ·L_t(T−t) − λ·c_d(r_t)</text>
+  <text x="826" y="213" class="sans small-bold" fill="#1B4965">2. Success-Gated Suffix Utility (Eq. 6–7)</text>
+  <text x="826" y="233" class="mono formula" fill="#0F172A">U_t = R_task,t − η·S(τ)·C̃_phys,t(r)</text>
   <rect x="826" y="240" width="350" height="19" rx="4" fill="#FDF3EC" stroke="#E07A3F" stroke-width="0.9"/>
-  <text x="836" y="253" class="sans" font-size="10.5" font-weight="700" fill="#9A3412">Causally beats flat length penalty (ThinkPrune): +6.0 pp ST-ID</text>
+  <text x="836" y="253" class="sans" font-size="10.5" font-weight="700" fill="#9A3412">Beats trajectory-scalar A2 (+6.0pp) &amp; fixed-r2 T2 (+4.0pp)</text>
 
   <!-- Split fork Step 2 -> Step 3A & Step 3B -->
   <path d="M 960 264 L 960 276 L 739 276 L 739 289" fill="none" stroke="#1B4965" stroke-width="2" marker-end="url(#arrowBlue)"/>
@@ -210,10 +210,10 @@
   <!-- Step 3A: Credit Assignment -->
   <rect x="596" y="292" width="286" height="122" rx="8" fill="#F8FAFC" stroke="#2A6F97" stroke-width="1.3"/>
   <text x="610" y="314" class="sans small-bold" fill="#1B4965">3. Variance-Safe Credit Assignment</text>
-  <text x="610" y="335" class="mono" font-size="11" font-weight="700" fill="#0F172A">• Zero-Padded LOO Advantage</text>
-  <text x="620" y="352" class="sans small">A_i = U_i − mean_{j≠i}(U_j); 0 on all-fail</text>
-  <text x="610" y="374" class="mono" font-size="11" font-weight="700" fill="#0F172A">• group_token_mean Norm</text>
-  <text x="620" y="391" class="sans small">Eliminates long-trajectory length bias</text>
+  <text x="610" y="335" class="mono" font-size="11" font-weight="700" fill="#0F172A">• Zero-Padded Turn-Level LOO</text>
+  <text x="620" y="352" class="sans small">A_t(τ) = K/(K−1)(U_t − Ū_t); 0 on fail</text>
+  <text x="610" y="374" class="mono" font-size="11" font-weight="700" fill="#0F172A">• TIS + Dual-Clip + L_const</text>
+  <text x="620" y="391" class="sans small">cap 2.0 · [0.8, 1.28]/3A · Dr. GRPO norm</text>
 
   <!-- Step 3B: Cross-Arch Stabilizers -->
   <rect x="896" y="292" width="294" height="122" rx="8" fill="#ECF7F2" stroke="#1F7A5A" stroke-width="1.5"/>
@@ -268,11 +268,11 @@
   <line x1="992" y1="649" x2="1018" y2="649" stroke="#1F7A5A" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
 
   <rect x="1022" y="588" width="168" height="122" rx="8" fill="#ECF7F2" stroke="#1F7A5A" stroke-width="1.4"/>
-  <text x="1036" y="610" class="sans small-bold" fill="#14532D">Single H100 SLO</text>
-  <text x="1036" y="632" class="sans small" fill="#14532D">• KV GiB·s: −5.7%</text>
-  <text x="1036" y="651" class="sans small" fill="#14532D">• P95 TTFT: −14.0%</text>
-  <text x="1036" y="670" class="sans small" fill="#14532D">• 5g Repeat: −45.2%</text>
-  <text x="1036" y="690" class="mono" font-size="10.5" font-weight="700" fill="#14532D">C=32 @ 1s SLO (0 pre.)</text>
+  <text x="1036" y="610" class="sans small-bold" fill="#14532D">H100 64k Parity</text>
+  <text x="1036" y="632" class="sans small" fill="#14532D">• Plugin OH: 0.0%</text>
+  <text x="1036" y="651" class="sans small" fill="#14532D">• 64k SLO: C=4 @ 1s</text>
+  <text x="1036" y="670" class="sans small" fill="#14532D">• APC Isol.: 24/24</text>
+  <text x="1036" y="690" class="mono" font-size="10.5" font-weight="700" fill="#14532D">τ² th −10.3% · OOD −7.2%</text>
 
   <!-- Arrow Col 2 -> Col 3 -->
   <line x1="1222" y1="418" x2="1248" y2="418" stroke="#1F7A5A" stroke-width="3" marker-end="url(#arrowTeal)"/>
@@ -292,27 +292,27 @@
   <text x="1376" y="206" class="sans kpi-sub">ST-ID (8k, same 4B ckpt)</text>
   <text x="1376" y="222" class="sans small">vs. 4B Dense 44.0% · 26.4B MoE 89.8%</text>
   <line x1="1286" y1="234" x2="1624" y2="234" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="1286" y="254" class="sans small" fill="#334155">• ST-ID 4k: <tspan font-weight="700" fill="#1B4965">+8.7 pp vs. 9B</tspan>  ·  ST-OOD &amp; BFCL-MT tie 9B</text>
-  <text x="1286" y="273" class="sans small" fill="#334155">• Lockbox Mem <tspan font-weight="700" fill="#1B4965">47.1% (+6.5pp)</tspan>  ·  AutomationBench <tspan font-weight="700" fill="#1B4965">2.5× 9B</tspan></text>
+  <text x="1286" y="254" class="sans small" fill="#334155">• ST-ID: <tspan font-weight="700" fill="#1B4965">+8.2 pp (4k) / +25.3 pp (8k) vs. 9B</tspan> · MT ties 9B</text>
+  <text x="1286" y="273" class="sans small" fill="#334155">• Lockbox Mem <tspan font-weight="700" fill="#1B4965">47.1% (+6.5pp)</tspan> · τ² retail <tspan font-weight="700" fill="#1B4965">78.5% (+2.9pp vs 9B)</tspan></text>
 
   <!-- KPI Card 2 -->
   <rect x="1268" y="302" width="372" height="130" rx="10" fill="#FFFFFF" stroke="#E07A3F" stroke-width="1.5"/>
   <rect x="1268" y="302" width="6" height="130" rx="3" fill="#C85A17"/>
-  <text x="1286" y="325" class="sans badge-txt" fill="#9A3412">CAUSAL PROOF: HORIZON RENT ≠ FLAT PENALTY</text>
+  <text x="1286" y="325" class="sans badge-txt" fill="#9A3412">CAUSAL ABLATION: SUFFIX RENT &amp; MULTI-DEPTH</text>
   <text x="1286" y="359" class="sans kpi-num" fill="#C85A17">+6.0 pp</text>
-  <text x="1392" y="352" class="sans kpi-sub">64.0% vs. 58.0% (Uniform)</text>
-  <text x="1392" y="368" class="sans small">Flat ThinkPrune-style gives +0.0pp gain</text>
+  <text x="1392" y="352" class="sans kpi-sub">64.0% vs. 58.0% (A2, p=0.007)</text>
+  <text x="1392" y="368" class="sans small">Beats Fixed-r2 T2 (+4.0) &amp; No-Rent (+3.8)</text>
   <line x1="1286" y1="380" x2="1624" y2="380" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="1286" y="400" class="sans small" fill="#334155">• <tspan font-weight="700" fill="#9A3412">RentPO 64.0 &gt; Discard 62.9 &gt; NoRent 60.2 &gt; Flat 58.0</tspan></text>
+  <text x="1286" y="400" class="sans small" fill="#334155">• <tspan font-weight="700" fill="#9A3412">T1 64.0 &gt; A5 62.9 &gt; A1 60.2 &gt; T2 60.0 &gt; A2 58.0</tspan></text>
   <text x="1286" y="419" class="sans small" fill="#334155">• Hardest k=64 <tspan font-weight="700" fill="#9A3412">+53% rel. (17.3 vs 11.3%)</tspan> · 11/11 horizons cut</text>
 
   <!-- KPI Card 3 -->
   <rect x="1268" y="448" width="372" height="130" rx="10" fill="#FFFFFF" stroke="#1F7A5A" stroke-width="1.5"/>
   <rect x="1268" y="448" width="6" height="130" rx="3" fill="#1F7A5A"/>
-  <text x="1286" y="471" class="sans badge-txt" fill="#14532D">REAL H100 EFFICIENCY &amp; ZERO REGRESSION</text>
-  <text x="1286" y="505" class="sans kpi-num" fill="#1F7A5A">−14.0%</text>
-  <text x="1392" y="498" class="sans kpi-sub">P95 TTFT  ·  −45% 5g Rep</text>
-  <text x="1392" y="514" class="sans small">KV GiB·s −5.7% · AB-Pub KV −21.3% vs 9B</text>
+  <text x="1286" y="471" class="sans badge-txt" fill="#14532D">MULTI-TURN COMPRESSION &amp; ZERO REGRESSION</text>
+  <text x="1286" y="505" class="sans kpi-num" fill="#1F7A5A">−10.3%</text>
+  <text x="1392" y="498" class="sans kpi-sub">τ² th/turn  ·  −7.2% ST-OOD</text>
+  <text x="1392" y="514" class="sans small">−783k OOD tok · −6.7% 8k th · 0% plugin OH</text>
   <line x1="1286" y1="526" x2="1624" y2="526" stroke="#E2E8F0" stroke-width="1"/>
   <text x="1286" y="546" class="sans small" fill="#334155">• General capabilities: <tspan font-weight="700" fill="#14532D">IFEval +2.6 pp (84.3%)</tspan>, MATH-500 <tspan font-weight="700">85.2%</tspan></text>
   <text x="1286" y="565" class="sans small" fill="#334155">• Once-Only Lockbox (<tspan class="mono">eval_count=1</tspan>): <tspan font-weight="700" fill="#14532D">+3.31 pp</tspan> on Locked-181</text>

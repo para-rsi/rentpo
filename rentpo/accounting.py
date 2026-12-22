@@ -199,7 +199,7 @@ def compute_episode_cost(
         )
         total_toll += loop_compute_toll(turn.thought_tokens + turn.answer_tokens, turn.depth_r, spec)
 
-    # Mean horizon factor (T - 1) / 2 used by the flat uniform-penalty ablation (A2)
+    # Mean horizon factor (T - 1) / 2 for a horizon-unweighted token area reference
     uniform_area = float(total_th) * 0.5 * float(max(0, T - 1))
 
     return EpisodeCostBreakdown(

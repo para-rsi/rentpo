@@ -1,8 +1,8 @@
 {
-  "schema_version": "rentpo-ledger-v1",
-  "paper": "Tokens Pay Rent, Loops Pay a Toll: Budget-Conditioned Compute Allocation for Long-Horizon Agents",
+  "schema_version": "rentpo-ledger-v2",
+  "paper": "Tokens Pay Rent, Loops Pay a Toll: A Predictive Law of Depth-Token Exchange in Long-Horizon Agents",
   "organization": "https://github.com/para-rsi",
-  "updated_at_cst": "2026-12-21 20:56 CST",
+  "updated_at_cst": "2026-12-22 16:55 CST",
   "lockbox_compliance": {
     "freeze_manifest_sha256": "f73398cda400b046f1040cdba69c0a36607edf394281bb13f1a2616af0f7b99b",
     "locked181_eval_count": 1,
@@ -17,22 +17,26 @@
       "dev85_pct": 56.08,
       "status": "FROZEN_MAIN"
     },
-    "Qwen3.5-4B-RentPO (B2-v2 Step 30, Hybrid-GDN Dense)": {
+    "Qwen3.5-4B-RentPO (B2-v2 Step 30 of 40, Hybrid-GDN Dense)": {
       "hf_repo_planned": "para-rsi/Qwen3.5-4B-RentPO",
       "backbone": "Qwen3.5-4B (Hybrid-GDN Dense, f_full=0.25)",
       "receipt_sha256": "288b2a448a99546b19b66907a2b4f13e2dcebb132b4c754b252ad3d0648564ca",
+      "trained_steps": 40,
+      "selected_step": 30,
       "dev85_pct": 52.35,
       "zt_canary_pct": 100.0,
       "spurious_tool_call_pct": 0.0,
       "status": "SEALED"
     },
-    "A2@80 (Uniform Length Penalty Control, Dory-4B)": {
+    "A2@80 (Trajectory-Scalar Cost Attribution Ablation, Dory-4B)": {
       "weights_sha256": "718cf1fc4b5739a4487fe08a6e9f9123e175b79ba3a9e66c225417181a1428e8",
+      "mechanism": "Same physical cost C_phys placed on final turn [0,...,0,C_phys] so every turn receives identical scalar trajectory cost instead of causal suffix cost-to-go",
       "status": "SEALED_ABLATION"
     },
-    "T2@90 (Stage-1 RentPO Seed 2, Dory-4B)": {
+    "T2@90 (Fixed-r2 No-Depth-Token Ablation, Dory-4B)": {
       "weights_sha256": "a1f7676f8a6925a46b84f8ac8b3f0b7e392e0a244819756824c39b72e154c5e1",
-      "status": "SEALED_SEED2"
+      "mechanism": "Fixed depth r=2 K=9 without depth control tokens (seed=1, same schedule as T1)",
+      "status": "SEALED_ABLATION"
     },
     "Qwen3-4B-RentPO (Pure Full-Attention Dense, f_full=1.00)": {
       "hf_repo_planned": "para-rsi/Qwen3-4B-RentPO",
@@ -47,13 +51,15 @@
   "sealed_results": {
     "st_id_450_b4096": {
       "Inkling-2-Mini (26.4B MoE, r=5)": {"correct": 404, "n": 450, "acc_pct": 89.78, "r3_acc_pct": 88.89, "r1_acc_pct": 36.00, "note": "26.4B looped MoE upper anchor"},
-      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 288, "n": 450, "acc_pct": 64.00, "k64_pct": 17.33, "cap_hits": 273, "mean_th": 3565.8, "receipt_sha": "fixed541-r2"},
-      "Dory-4B-RentPO Seed 2 (T2@90 r=2)": {"correct": 270, "n": 450, "acc_pct": 60.00, "k64_pct": 13.33, "cap_hits": 298, "mean_th": 3661.7, "receipt_sha": "4c901600"},
-      "A5@100 (Discard P2c r=2)": {"correct": 283, "n": 450, "acc_pct": 62.89, "cap_hits": 297, "mean_th": 3605.0, "receipt_sha": "6a797f86"},
-      "A1@80 (No Rent rho=0 r=2)": {"correct": 271, "n": 450, "acc_pct": 60.22, "cap_hits": 297, "mean_th": 3628.8, "receipt_sha": "1e2354d2"},
-      "A2@80 (Uniform Penalty r=2)": {"correct": 261, "n": 450, "acc_pct": 58.00, "cap_hits": 294, "mean_th": 3647.5, "receipt_sha": "5e8d2071"},
-      "Native Dory r=2": {"correct": 261, "n": 450, "acc_pct": 58.00, "receipt_sha": "native-r2"},
-      "Qwen3.5-9B (9B Dense)": {"correct": 249, "n": 450, "acc_pct": 55.33, "receipt_sha": "qwen9b-stid"},
+      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 288, "n": 450, "acc_pct": 64.00, "k4_pct": 94.67, "k16_pct": 80.00, "k64_pct": 17.33, "cap_hits": 273, "mean_th": 3565.8, "mcnemar_vs_native_p": 0.00451, "panel_signflip_vs_native_p": 0.00569, "receipt_sha": "fixed541-r2"},
+      "Dory-4B-RentPO (T1@100 r=4)": {"correct": 276, "n": 450, "acc_pct": 61.33, "receipt_sha": "fixed541-r4"},
+      "Dory-4B-RentPO (T1@100 r=1)": {"correct": 169, "n": 450, "acc_pct": 37.56},
+      "A5@100 (Discard P2c r=2)": {"correct": 283, "n": 450, "acc_pct": 62.89, "k4_pct": 92.67, "k16_pct": 76.00, "k64_pct": 20.00, "cap_hits": 297, "mean_th": 3605.0, "eval_mode": "preserve", "receipt_sha": "6a797f86"},
+      "A1@80 (No Rent rho=0 r=2)": {"correct": 271, "n": 450, "acc_pct": 60.22, "k4_pct": 91.33, "k16_pct": 77.33, "k64_pct": 12.00, "cap_hits": 297, "mean_th": 3628.8, "receipt_sha": "1e2354d2"},
+      "T2@90 (Fixed-r2 No-Depth-Token r=2)": {"correct": 270, "n": 450, "acc_pct": 60.00, "k4_pct": 91.33, "k16_pct": 75.33, "k64_pct": 13.33, "cap_hits": 298, "mean_th": 3661.7, "mcnemar_vs_t1_p": 0.0693, "receipt_sha": "4c901600"},
+      "A2@80 (Trajectory-Scalar Attribution r=2)": {"correct": 261, "n": 450, "acc_pct": 58.00, "k4_pct": 88.67, "k16_pct": 74.00, "k64_pct": 11.33, "cap_hits": 294, "mean_th": 3647.5, "discordant_vs_native": 92, "mcnemar_vs_t1_p": 0.00731, "receipt_sha": "5e8d2071"},
+      "Native Dory r=2": {"correct": 261, "n": 450, "acc_pct": 58.00, "k4_pct": 92.00, "k16_pct": 70.67, "k64_pct": 11.33, "receipt_sha": "native-r2"},
+      "Qwen3.5-9B (9B Dense)": {"correct": 251, "n": 450, "acc_pct": 55.78, "receipt_sha": "f9e86d4e", "legacy_separate_run_correct": 249, "legacy_acc_pct": 55.33},
       "Qwen3.5-4B (4B Hybrid-GDN)": {"correct": 187, "n": 450, "acc_pct": 41.56, "mean_th": 1760.0, "receipt_sha": "7aa4fd41"},
       "B2-v2 Step 30 (Qwen3.5-4B+RentPO)": {"correct": 186, "n": 450, "acc_pct": 41.33, "mean_th": 1719.3, "receipt_sha": "55999bb9"},
       "Qwen3-4B+RentPO (Step 30, Full-Attn)": {"correct": 104, "n": 450, "acc_pct": 23.11, "mean_th": 2331.2, "cap_hits": 77},
@@ -69,7 +75,7 @@
       "Qwen3-4B (4B Full-Attn)": {"correct": 102, "n": 450, "acc_pct": 22.67, "mean_th": 2570.5, "receipt_sha": "3142fff2"}
     },
     "st_ood_2000_b4096": {
-      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 991, "n": 2000, "acc_pct": 49.55, "mean_th_ep": 5038.0, "cap_ep": 861, "receipt_sha": "f9fd43d5"},
+      "Dory-4B-RentPO (T1@100 r=2)": {"correct": 991, "n": 2000, "acc_pct": 49.55, "mean_th_ep": 5038.0, "cap_ep": 861, "thought_cut_vs_native_pct": -7.21, "horizons_trimmed": "11/11 (-60.5 to -100.5 tok/turn)", "receipt_sha": "f9fd43d5"},
       "Native Dory r=2": {"correct": 995, "n": 2000, "acc_pct": 49.75, "mean_th_ep": 5429.7, "cap_ep": 914, "receipt_sha": "312a4ea2"},
       "Qwen3.5-9B (9B Dense)": {"correct": 991, "n": 2000, "acc_pct": 49.55, "mean_th_ep": 5238.0, "cap_ep": 812, "receipt_sha": "37d9f5c0"},
       "Qwen3.5-4B (4B Dense)": {"correct": 893, "n": 2000, "acc_pct": 44.65, "mean_th_ep": 2236.3, "cap_ep": 235, "receipt_sha": "3fd336c2"}
@@ -107,12 +113,13 @@
       "IFEval_prompt_strict (n=541)": {"T1@100_r2_pct": 84.29, "Native_r2_pct": 81.70, "delta_pp": 2.59, "receipt_sha": "3159cb33"},
       "MATH500 (n=500)": {"T1@100_r2_pct": 85.20, "Native_r2_pct": 85.40, "delta_pp": -0.20, "receipt_sha": "3159cb33"}
     },
-    "h100_preserve_slo_v4_layer2": {
+    "h100_serving_64k_audit": {
       "receipt_sha256": "c7b568b51f1b07ef",
-      "kv_gib_s_reduction_pct": -5.7,
-      "p95_ttft_reduction_pct": -14.0,
-      "repeat_5gram_reduction_pct": -45.2,
-      "sustained_6k_archive_concurrency_1000ms": 32
+      "layer1_fixed_64k_plugin_overhead_pct": 0.0,
+      "layer1_sustained_concurrency_1000ms": 4,
+      "layer1_p95_ttft_native_ms": 372.2,
+      "layer1_p95_ttft_rentpo_plugin_ms": 381.9,
+      "layer2_replay_note": "24-episode sluice replay showed -5.7% KV GiB*s / -14.0% P95 TTFT / -45.2% 5g-rep, but 1536-tok cap caused 83-96% truncation (0.0%/3.8% Dory turn acc); held out of headline claims pending valid-accuracy replay."
     },
     "automation_bench_2026": {
       "public120_T1_r2": {"strict_pass_pct": 4.17, "partial_credit_pct": 22.62, "kv_rent": 540763.6, "receipt_sha": "07304b30"},
@@ -123,7 +130,18 @@
     },
     "cross_scale_laws_2_6b_to_26_4b": {
       "rent_accounting_9000_episodes": {"oos_r2": 0.9991, "sse_reduction_pct": 99.48, "rmse_tokens_before": 9244.7, "rmse_tokens_after": 667.4},
-      "statetrack_40000_zero_refit_k64": {"spearman_rho": 0.8915, "inkling_26b_fsm_nll": 0.3126, "inkling_26b_baseline_nll": 0.5218, "dory_4b_fsm_nll": 0.5080, "receipt_sha": "39ad0e78"},
+      "statetrack_36000_core_zero_refit_k64": {
+        "dory_4b_eq5_spearman_rho": 0.92,
+        "dory_4b_eq5_mae_pp": 9.8,
+        "inkling_26b_eq5_spearman_rho": 0.90,
+        "inkling_26b_eq5_mae_pp": 9.6,
+        "inkling_26b_fsm_nll": 0.3126,
+        "inkling_26b_baseline_nll": 0.5218,
+        "dory_4b_fsm_nll": 0.5080,
+        "panel_clustered_bootstrap_n": 50,
+        "legacy_ols_dory_rho": 0.8915,
+        "receipt_sha": "39ad0e78"
+      },
       "inkling_26b_moe_dynamic_router_6000": {"fixed_r1_pct": 35.02, "fixed_r3_pct": 57.62, "fixed_r5_pct": 58.47, "routed_acc_pct": 58.58, "routed_avg_r": 2.85, "compute_savings_vs_r5_pct": 35.83, "delta_acc_vs_r3_pp": 0.97, "delta_acc_vs_r3_ci95": [0.53, 1.42], "delta_util_vs_r3_ci95": [0.0090, 0.0178], "receipt_sha": "2692e52d"},
       "dory_4b_dynamic_router_6000": {"fixed_r1_pct": 39.53, "fixed_r2_pct": 46.43, "routed_acc_pct": 46.48, "routed_avg_r": 1.725, "compute_savings_vs_r4_pct": 47.40, "delta_util_vs_r2_ci95": [0.0015, 0.0146], "receipt_sha": "2692e52d"},
       "ouro_2_6b_last_loop_kv_isolation": {"r4_kv_reduction_factor": 4.0, "tim_parity": 0.000916}

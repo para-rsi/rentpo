@@ -202,18 +202,18 @@ def pareto_frontier():
     a.set_ylabel(r'$\Delta L_t$ (tok / turn)',labelpad=1)
     l(256,138,'11/11 horizons trimmed (−783k tok)',ha='center',fontsize=7.6,color=BLUE)
 
-    # Panel (c): Real Multi-Turn Efficiency & H100 Serving Gains (100% Measured RentPO Savings)
-    l(330,155,'(c)   Measured cost & H100 gains',weight='bold',fontsize=9.8)
+    # Panel (c): Verified Multi-Turn Thought & KV Reductions (Full Valid Accuracy)
+    l(330,155,'(c)   Verified cost & thought cuts',weight='bold',fontsize=9.8)
     a=p(388,31,94,94)
     a.grid(False)
     a.grid(axis='x')
     metrics=[
-        ('H100 5g rep\n(vs Native)', -45.2, BLUE),
         ('AB-Simple KV\n(vs 4B)', -42.8, ORANGE),
         ('AB-Pub KV\n(vs 9B)', -21.3, ORANGE),
-        ('H100 TTFT\n(vs Native)', -14.0, BLUE),
+        ('τ² Thoughts\n(vs Native)', -10.3, BLUE),
+        ('B2-v2 Dense\n(thoughts)', -9.9, ORANGE),
         ('ST-OOD tok\n(vs Native)', -7.2, BLUE),
-        ('H100 KV·s\n(vs Native)', -5.7, BLUE),
+        ('ST-ID 8k th\n(vs Native)', -6.7, BLUE),
     ]
     ys=np.arange(len(metrics))
     vals=[m[1] for m in metrics]
